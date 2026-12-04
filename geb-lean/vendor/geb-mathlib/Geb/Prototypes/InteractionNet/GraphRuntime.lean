@@ -9,7 +9,8 @@ module
 public import Geb.Prototypes.InteractionNet.ArrayContraction
 public import Geb.Prototypes.InteractionNet.GraphConfluence
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # An executable finite graph reducer
 
@@ -34,8 +35,6 @@ one graph contraction; failure to find a redex means the represented graph is no
 
 interaction net, runtime, graph reduction, scheduler, refinement, normal form
 -/
-
-set_option doc.verso true
 
 @[expose] public section
 

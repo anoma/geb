@@ -7,7 +7,8 @@ module
 
 public import Geb.Prototypes.FreeTopos.Infer
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # The checker of the theory of an elementary topos
 
@@ -37,8 +38,6 @@ every model of the extended theory ({lit}`checkTopos_sound`).
 
 elementary topos, proof checker, type inference, sharing, soundness
 -/
-
-set_option doc.verso true
 
 @[expose] public section
 

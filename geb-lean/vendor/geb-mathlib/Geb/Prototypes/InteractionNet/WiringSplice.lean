@@ -8,7 +8,8 @@ module
 
 public import Geb.Prototypes.InteractionNet.Wiring
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # Splicing wires
 
@@ -31,8 +32,6 @@ one closed wire, which the net must retain.
 
 interaction net, wire, splicing, gluing, matching
 -/
-
-set_option doc.verso true
 
 @[expose] public section
 

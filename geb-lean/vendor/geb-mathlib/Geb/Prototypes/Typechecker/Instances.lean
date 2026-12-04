@@ -19,7 +19,8 @@ public import Mathlib.CategoryTheory.Monoidal.Cartesian.Basic
 public import Mathlib.CategoryTheory.Monoidal.Closed.Basic
 public import Mathlib.CategoryTheory.Topos.Classifier
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # Limit and colimit structure for decision problems
 
@@ -83,7 +84,6 @@ is admitted to {lit}`GebMeta.classicalAllowedModules`.
 decision problem, terminal object, initial object, binary product, binary coproduct,
 equalizer, coequalizer, exponential, subobject classifier, elementary topos
 -/
-set_option doc.verso true
 
 @[expose] public section
 

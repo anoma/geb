@@ -36,7 +36,8 @@ public import Geb.Prototypes.FreeTopos.Internal.SyntaxLaws
 public import Geb.Prototypes.FreeTopos.Internal.Typing
 public import Geb.Prototypes.FreeTopos.Internal.Unfolded
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # The internal language of the topos
 
@@ -53,5 +54,3 @@ representation of Lean's functions by its terms in the topos of types and functi
 and the representation of its data as trees of numbers, with the environment machine run in
 place of the machine written in Geb at those representations.
 -/
-
-set_option doc.verso true

@@ -7,7 +7,8 @@ module
 
 public import Geb.Prototypes.Computability.SizeBounded.Combinators
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # Kristiansen's logspace algebra as the successor-free subalgebra
 
@@ -54,8 +55,6 @@ rests on the paper's Lemma 4.5, stated in
 
 logspace, function algebra, simultaneous recursion on notation, W-type
 -/
-
-set_option doc.verso true
 
 namespace Geb.SizeBounded.Logspace
 

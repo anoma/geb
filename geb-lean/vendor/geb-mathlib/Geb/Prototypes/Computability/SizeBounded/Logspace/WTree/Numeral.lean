@@ -9,7 +9,8 @@ module
 public import Geb.Prototypes.Computability.BitTree.Elias.Code
 public import Mathlib.Data.Nat.Size
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # Length-prefixed binary numerals
 
@@ -48,8 +49,6 @@ the order.
 
 binary numeral, prefix code, Elias gamma code
 -/
-
-set_option doc.verso true
 
 namespace Geb.SizeBounded.Logspace.WTree.Numeral
 

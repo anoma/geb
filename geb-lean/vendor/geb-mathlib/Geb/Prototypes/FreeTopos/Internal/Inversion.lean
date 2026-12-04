@@ -8,7 +8,8 @@ module
 
 public import Geb.Prototypes.FreeTopos.Internal.Compile
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # The inversion of the compilation
 
@@ -26,8 +27,6 @@ builds from theirs.
 
 internal language, compilation, inversion
 -/
-
-set_option doc.verso true
 
 @[expose] public section
 

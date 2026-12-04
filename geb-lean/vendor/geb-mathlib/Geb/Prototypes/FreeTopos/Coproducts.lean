@@ -7,7 +7,8 @@ module
 
 public import Geb.Prototypes.FreeTopos.Recursion
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # The coproducts and the initial object of a model of the theory
 
@@ -51,8 +52,6 @@ an injection of an argument is the application of the corresponding function to 
 
 elementary topos, coproduct, initial object, distributive category, model
 -/
-
-set_option doc.verso true
 
 @[expose] public section
 

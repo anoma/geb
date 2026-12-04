@@ -8,7 +8,8 @@ module
 public import Geb.Prototypes.Kernel.Reader
 public import Geb.Prototypes.Kernel.Subst
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # Loading a program, one definition at a time
 
@@ -37,8 +38,6 @@ the list of the globals before a definition being built by appending.
 
 program, loading, global environment
 -/
-
-set_option doc.verso true
 
 @[expose] public section
 

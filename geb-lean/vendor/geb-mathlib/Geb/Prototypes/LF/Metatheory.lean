@@ -16,7 +16,8 @@ public import Geb.Prototypes.LF.Metatheory.Substitution
 public import Geb.Prototypes.LF.Metatheory.TypeShape
 public import Geb.Prototypes.LF.Metatheory.Weakening
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # The metatheory of canonical LF
 
@@ -31,5 +32,3 @@ theorem: hereditary substitutions exist and preserve the judgments. Then the ide
 hereditary substitution, and the η-expansion of an atomic term checks against the type it
 synthesizes.
 -/
-
-set_option doc.verso true

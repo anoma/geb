@@ -12,7 +12,8 @@ public import Mathlib.CategoryTheory.Discrete.Basic
 public import Aesop
 
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # Quotient W-types of a signature with one-step equations
 
@@ -82,8 +83,6 @@ and the laws reduce to the category laws of the base after a case split.
 
 quotient inductive type, W-type, polynomial functor, equational theory, congruence
 -/
-
-set_option doc.verso true
 
 @[expose] public section
 

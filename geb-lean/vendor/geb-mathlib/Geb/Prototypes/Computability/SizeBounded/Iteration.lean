@@ -12,7 +12,8 @@ public import Mathlib.Algebra.Order.BigOperators.Group.List
 public import Mathlib.Algebra.Order.Group.Nat
 public import Mathlib.Tactic.Bound.Init
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # Iterative simultaneous recursion on words
 
@@ -44,8 +45,6 @@ operator on word values, not a compilation of its base and step functions to a T
 
 simultaneous recursion, bitstring, iteration, vector
 -/
-
-set_option doc.verso true
 
 @[expose] public section
 

@@ -6,11 +6,10 @@ Authors: Terence Rokop
 module
 
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # Binary-counter recognition of trees with bitstring leaves
 
 The machine, execution correspondence and simultaneous time and space bounds.
 -/
-
-set_option doc.verso true

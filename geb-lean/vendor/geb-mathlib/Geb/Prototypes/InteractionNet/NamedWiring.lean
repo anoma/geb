@@ -9,7 +9,8 @@ module
 public import Geb.Prototypes.InteractionNet.Wiring
 import Mathlib.Data.List.Basic
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # Wires specified by paired names
 
@@ -31,8 +32,6 @@ can use the occurrence order of a textual net without choosing a finite enumerat
 
 interaction net, wire, name, occurrence, matching
 -/
-
-set_option doc.verso true
 
 @[expose] public section
 

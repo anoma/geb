@@ -7,7 +7,8 @@ module
 
 public import Mathlib.Logic.Relation
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # Consequences of the interaction-net diamond
 
@@ -40,8 +41,6 @@ the strict diamond before these theorems apply to it.
 
 interaction net, confluence, schedule, diamond, termination, accessibility
 -/
-
-set_option doc.verso true
 
 @[expose] public section
 

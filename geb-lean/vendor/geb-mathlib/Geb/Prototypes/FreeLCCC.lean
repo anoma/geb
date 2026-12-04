@@ -10,7 +10,8 @@ public import Geb.Prototypes.FreeLCCC.Examples
 public import Geb.Prototypes.FreeLCCC.Syntax
 public import Geb.Prototypes.FreeLCCC.Theory
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # A syntactic presentation of local cartesian closure
 
@@ -50,5 +51,3 @@ categories under the iso-comma construction, including dependent products and th
 
 syntactic category, locally cartesian closed category, partial Horn logic, initial model
 -/
-
-set_option doc.verso true

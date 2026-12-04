@@ -8,7 +8,8 @@ module
 
 public import Geb.Prototypes.Computability.SizeBounded.Logspace.WTree.Numeral
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # Scanning a numeral at a position of a word
 
@@ -45,8 +46,6 @@ needs in both directions.
 
 binary numeral, streaming recognizer, monotone counter
 -/
-
-set_option doc.verso true
 
 namespace Geb.SizeBounded.Logspace.WTree.Numeral
 

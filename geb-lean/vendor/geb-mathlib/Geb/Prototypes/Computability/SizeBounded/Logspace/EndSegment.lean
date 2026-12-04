@@ -8,7 +8,8 @@ module
 
 public import Geb.Prototypes.Computability.SizeBounded.Logspace.Basic
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # The end-segment lemma
 
@@ -49,8 +50,6 @@ the syntax being the length of the longest constant on a successor-free tree.
 
 logspace, end segment, suffix, simultaneous recursion on notation
 -/
-
-set_option doc.verso true
 
 namespace Geb.SizeBounded.Logspace
 

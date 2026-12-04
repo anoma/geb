@@ -9,7 +9,8 @@ public import Geb.Prototypes.FreeTopos.Theory
 public import Geb.Prototypes.PartialHorn.Shared
 public import Geb.Prototypes.PartialHorn.Definitional
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # Inferring the typing of terms of the theory of an elementary topos
 
@@ -50,8 +51,6 @@ model of its extensions.
 
 elementary topos, type inference, partial Horn logic, soundness
 -/
-
-set_option doc.verso true
 
 @[expose] public section
 

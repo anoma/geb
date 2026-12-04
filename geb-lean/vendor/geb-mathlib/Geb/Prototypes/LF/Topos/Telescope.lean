@@ -9,7 +9,8 @@ module
 public import Geb.Prototypes.FreeTopos.Internal.ObjectSubst
 public import Geb.Prototypes.LF.Topos.Compose
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # The instantiation of telescopes of the signature
 
@@ -59,8 +60,6 @@ the substitutions having values at the encodings of types ({lit}`hsubs_tm_encTy`
 
 logical framework, LF, hereditary substitution, telescope, internal language
 -/
-
-set_option doc.verso true
 
 @[expose] public section
 

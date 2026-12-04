@@ -11,7 +11,8 @@ public import Geb.Prototypes.QuotientPRA.W
 public import Mathlib.Data.Fintype.Quotient
 
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # The quotient of a finitary functor with congruences is the initial model
 
@@ -75,8 +76,6 @@ represented by terms; the arguments of witness constructors are unrestricted.
 
 quotient inductive-inductive type, initial algebra, W-type, presheaf, congruence
 -/
-
-set_option doc.verso true
 
 @[expose] public section
 

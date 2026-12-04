@@ -8,7 +8,8 @@ module
 
 public import Geb.Prototypes.PartialHorn.Development
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # Definitional extensions of a partial Horn theory
 
@@ -68,8 +69,6 @@ of its certificates: its sequents' unfoldings hold in every model of the theory
 definition, definitional extension, partial Horn logic, unfolding, eliminability,
 non-creativity
 -/
-
-set_option doc.verso true
 
 @[expose] public section
 

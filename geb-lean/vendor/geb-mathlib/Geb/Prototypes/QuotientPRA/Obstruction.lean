@@ -10,7 +10,8 @@ public import Geb.Mathlib.Data.PFunctor.Presheaf.Carrier
 public import Geb.Prototypes.QuotientPRA.Basic
 
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # Endpoints of presheaf W-type constructors are constructor applications
 
@@ -68,8 +69,6 @@ constructors from the coinductive variant, whose trees are those of the M-type.
 W-type, presheaf, parametric right adjoint, restriction, quotient,
 quotient inductive-inductive type
 -/
-
-set_option doc.verso true
 
 @[expose] public section
 

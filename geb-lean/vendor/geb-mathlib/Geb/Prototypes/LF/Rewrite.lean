@@ -7,7 +7,8 @@ module
 
 public import Geb.Prototypes.LF.Typing
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # Canonical LF modulo rewriting
 
@@ -58,8 +59,6 @@ one variable for each argument the type takes and applies the head to their η-e
 
 logical framework, LF, rewriting, lambda-Pi-calculus modulo, η-expansion
 -/
-
-set_option doc.verso true
 
 @[expose] public section
 

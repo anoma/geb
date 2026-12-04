@@ -8,7 +8,8 @@ module
 
 public import Geb.Prototypes.Computability.SizeBounded.Logspace.WTree.Spell
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # The positions of labels in an encoded tree
 
@@ -49,8 +50,6 @@ the locations.
 
 W-type, binary tree, bitstring, encoding, position
 -/
-
-set_option doc.verso true
 
 namespace Geb.SizeBounded.Logspace.WTree
 

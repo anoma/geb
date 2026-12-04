@@ -7,7 +7,8 @@ module
 
 public import Geb.Prototypes.Computability.Triage.Syntax
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # Decoding constructor symbols of triage calculus
 
@@ -31,8 +32,6 @@ the stem and value-fork cases accept only values as their children.
 
 tree calculus, prefix code, parser, stack, serialization
 -/
-
-set_option doc.verso true
 
 @[expose] public section
 

@@ -7,7 +7,8 @@ module
 
 public import Geb.Prototypes.FreeTopos.Theory
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # The operations of a model of the theory of an elementary topos
 
@@ -57,8 +58,6 @@ chosen.
 
 elementary topos, model, partial Horn logic, category
 -/
-
-set_option doc.verso true
 
 @[expose] public section
 

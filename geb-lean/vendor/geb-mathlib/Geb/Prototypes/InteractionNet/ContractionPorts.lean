@@ -8,7 +8,8 @@ module
 public import Geb.Prototypes.InteractionNet.ContractionEmbedding
 public import Geb.Prototypes.InteractionNet.WiringSwap
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # Ports of two disjoint contractions
 
@@ -32,8 +33,6 @@ allocation order only renames the two replacement components.
 
 interaction net, contraction, port, disjointness, allocation
 -/
-
-set_option doc.verso true
 
 @[expose] public section
 

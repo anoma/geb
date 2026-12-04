@@ -7,7 +7,8 @@ module
 
 public import Geb.Prototypes.FreeTopos.Internal.Derivation
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # The connectives of the internal language
 
@@ -48,8 +49,6 @@ extensionality.
 
 internal language, local set theory, intuitionistic logic, connectives
 -/
-
-set_option doc.verso true
 
 @[expose] public section
 

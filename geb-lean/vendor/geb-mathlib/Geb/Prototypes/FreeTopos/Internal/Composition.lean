@@ -7,7 +7,8 @@ module
 
 public import Geb.Prototypes.FreeTopos.Internal.Development
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # Composing developments by the validity of their statements
 
@@ -34,8 +35,6 @@ none of the derivations of the others.
 
 internal language, development, soundness
 -/
-
-set_option doc.verso true
 
 @[expose] public section
 

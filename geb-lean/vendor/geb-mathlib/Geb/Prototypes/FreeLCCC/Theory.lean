@@ -7,7 +7,8 @@ module
 
 public import Geb.Prototypes.FreeTopos.Theory
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # The theory of a locally cartesian closed category with finite colimits and an NNO
 
@@ -43,8 +44,6 @@ initial-model theorem. The finite colimits are not assumed disjoint or effective
 
 locally cartesian closed category, finite colimits, natural numbers object, partial Horn logic
 -/
-
-set_option doc.verso true
 
 @[expose] public section
 

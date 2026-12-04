@@ -9,7 +9,8 @@ module
 public import Geb.Prototypes.FreeTopos.Category
 public import Geb.Mathlib.CategoryTheory.ElementaryTopos
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # A model of the theory of an elementary topos is an elementary topos
 
@@ -34,8 +35,6 @@ classifier; each is built from the model's operations and proved universal from 
 
 elementary topos, model, finite limits, finite colimits
 -/
-
-set_option doc.verso true
 
 @[expose] public section
 

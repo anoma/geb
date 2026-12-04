@@ -8,7 +8,8 @@ module
 
 public import Geb.Prototypes.Computability.SizeBounded.Basic
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # A cost model for the non-size-increasing algebra
 
@@ -87,8 +88,6 @@ bounded by that rather than by {lit}`m`.
 non-size-increasing, simultaneous recursion on notation, polynomial time, linear
 space, cost model
 -/
-
-set_option doc.verso true
 
 namespace Geb.SizeBounded
 

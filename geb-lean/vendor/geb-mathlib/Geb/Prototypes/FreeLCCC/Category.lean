@@ -8,7 +8,8 @@ module
 public import Geb.Prototypes.FreeLCCC.Syntax
 public import Mathlib.CategoryTheory.Functor.Basic
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # The category underlying a model
 
@@ -28,8 +29,6 @@ the closed term model gives a small category.
 
 syntactic category, locally cartesian closed category, partial Horn logic
 -/
-
-set_option doc.verso true
 
 @[expose] public section
 

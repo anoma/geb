@@ -9,7 +9,8 @@ module
 public import Geb.Prototypes.Computability.SizeBounded.Logspace.WTree.Events
 public import Geb.Prototypes.Computability.SizeBounded.Logspace.WTree.Positions
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # The scan over the nodes of an encoded tree
 
@@ -39,8 +40,6 @@ flag is the conjunction of the check over the tree's nodes.
 
 W-type, binary tree, bitstring, streaming recognizer
 -/
-
-set_option doc.verso true
 
 namespace Geb.SizeBounded.Logspace.WTree
 

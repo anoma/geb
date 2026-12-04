@@ -10,7 +10,8 @@ public import Geb.Prototypes.LF.Metatheory.Composition
 public import Geb.Prototypes.LF.Metatheory.Scope
 public import Geb.Prototypes.LF.Metatheory.TypeShape
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # The substitution theorem
 
@@ -51,8 +52,6 @@ simple types of the domains, smaller than that of {lit}`A₀`.
 
 logical framework, LF, hereditary substitution, substitution theorem, cut admissibility
 -/
-
-set_option doc.verso true
 
 @[expose] public section
 

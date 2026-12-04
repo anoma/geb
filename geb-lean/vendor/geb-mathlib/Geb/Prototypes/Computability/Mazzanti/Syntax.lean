@@ -11,7 +11,8 @@ public import Geb.Mathlib.Data.PFunctor.Slice.W
 public import Geb.Mathlib.Data.PFunctor.Slice.Decidable
 public import Geb.Mathlib.Data.PFunctor.Univariate.Finitary
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # Syntax of Mazzanti's function algebra
 
@@ -52,8 +53,6 @@ bound on Lean's evaluator, and do not formalize Theorem 5.7's machine characteri
 
 implicit complexity, function algebra, W-type, non-size-increasing function
 -/
-
-set_option doc.verso true
 
 @[expose] public section
 

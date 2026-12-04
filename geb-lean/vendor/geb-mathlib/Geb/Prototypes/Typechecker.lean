@@ -13,7 +13,8 @@ public import Mathlib.CategoryTheory.SingleObj
 public import Mathlib.CategoryTheory.Types.Basic
 public import Mathlib.Data.Setoid.Basic
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # Decision problems with quotiented admissible maps
 
@@ -69,7 +70,6 @@ No decidable equality on the base type is required.
 
 category, endomorphism, submonoid, decision problem, fiber, quotient, typechecker
 -/
-set_option doc.verso true
 
 @[expose] public section
 

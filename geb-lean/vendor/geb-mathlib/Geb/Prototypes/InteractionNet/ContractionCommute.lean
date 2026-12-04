@@ -9,7 +9,8 @@ public import Geb.Prototypes.InteractionNet.ContractionRenaming
 public import Geb.Prototypes.InteractionNet.ContractionSequence
 public import Geb.Prototypes.InteractionNet.WiringCompose
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # Commutation of independent graph contractions
 
@@ -38,7 +39,6 @@ with isomorphic results.
 interaction net, confluence, diamond, graph contraction, renaming
 -/
 
-set_option doc.verso true
 set_option synthInstance.maxSize 256
 
 @[expose] public section

@@ -8,7 +8,8 @@ module
 public import Geb.Prototypes.InteractionNet.PlugEmbedding
 public import Geb.Prototypes.InteractionNet.ContractionIso
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # Boundary insertion preserves graph isomorphisms
 
@@ -24,8 +25,6 @@ bijection, and the resulting closed-wire counts agree.
 
 interaction net, boundary, insertion, isomorphism, cell, renaming
 -/
-
-set_option doc.verso true
 
 @[expose] public section
 

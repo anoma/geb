@@ -11,7 +11,8 @@ public import Mathlib.CategoryTheory.Products.Basic
 public import Mathlib.Logic.Function.Coequalizer
 
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # Proof-relevant relations in a presheaf category and their quotients
 
@@ -83,8 +84,6 @@ morphisms.
 
 quotient, coequalizer, presheaf, proof-relevant relation, graph, adjunction
 -/
-
-set_option doc.verso true
 
 @[expose] public section
 

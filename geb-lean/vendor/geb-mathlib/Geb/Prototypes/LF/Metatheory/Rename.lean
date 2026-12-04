@@ -8,7 +8,8 @@ module
 
 public import Geb.Prototypes.LF.Syntax
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # Renaming
 
@@ -29,8 +30,6 @@ so its binders, and the erasure of a type ({lit}`erase_rename`).
 
 logical framework, LF, de Bruijn index, renaming
 -/
-
-set_option doc.verso true
 
 @[expose] public section
 

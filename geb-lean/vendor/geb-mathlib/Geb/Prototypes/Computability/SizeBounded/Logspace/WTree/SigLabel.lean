@@ -10,7 +10,8 @@ public import Geb.Prototypes.Computability.SizeBounded.Logspace.WTree.Sig
 public import Geb.Prototypes.Computability.SizeBounded.Logspace.WTree.NumSum
 public import Geb.Prototypes.Computability.SizeBounded.Logspace.WTree.RecognizeExpr
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # The label check of the algebra's signature as an expression
 
@@ -54,8 +55,6 @@ an encoding is.
 
 logspace, size-bounded algebra, label, recognizer
 -/
-
-set_option doc.verso true
 
 namespace Geb.SizeBounded.Logspace.WTree.SigLabel
 

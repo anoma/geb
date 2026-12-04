@@ -7,7 +7,8 @@ module
 
 public import Geb.Prototypes.Typechecker
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # Initial decision problems
 
@@ -39,7 +40,6 @@ accepted fiber, as its map to the rejecting checker shows.
 
 decision problem, typechecker, initial object, quotient, empty fiber
 -/
-set_option doc.verso true
 
 @[expose] public section
 

@@ -9,7 +9,8 @@ module
 public import Geb.Prototypes.MType.Hereditary
 public import Geb.Mathlib.Data.PFunctor.Slice.FixedPoint
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # M-types of slice polynomial functors
 
@@ -66,7 +67,6 @@ every universe.
 M-type, terminal coalgebra, polynomial functor, dependent polynomial functor,
 slice category, container, coinduction
 -/
-set_option doc.verso true
 
 @[expose] public section
 

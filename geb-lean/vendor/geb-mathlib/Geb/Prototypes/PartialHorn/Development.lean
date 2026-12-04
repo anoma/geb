@@ -7,7 +7,8 @@ module
 
 public import Geb.Prototypes.PartialHorn.Basic
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # Developments of a partial Horn theory
 
@@ -39,8 +40,6 @@ context and the hypotheses themselves ({lit}`Scope.cite`).
 
 partial Horn logic, proof certificate, development, soundness
 -/
-
-set_option doc.verso true
 
 @[expose] public section
 

@@ -7,7 +7,8 @@ module
 
 public import Geb.Prototypes.Kernel.Basic
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # Substitution in kernel terms
 
@@ -45,8 +46,6 @@ primitives and references are kept, so that a quoted tree is never read as a ter
 
 bootstrap, kernel, de Bruijn index, substitution, weakening, denotational semantics
 -/
-
-set_option doc.verso true
 
 @[expose] public section
 

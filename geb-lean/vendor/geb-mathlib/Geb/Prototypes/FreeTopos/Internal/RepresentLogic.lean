@@ -8,7 +8,8 @@ module
 public import Geb.Prototypes.FreeTopos.Internal.Logic
 public import Geb.Prototypes.FreeTopos.Internal.RepresentEq
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # The connectives represent Lean's
 
@@ -43,8 +44,6 @@ the equality a connective's body states is equivalent to the connective.
 
 internal language, logical relation, representation, connectives
 -/
-
-set_option doc.verso true
 
 @[expose] public section
 

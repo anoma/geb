@@ -7,7 +7,8 @@ module
 
 public import Geb.Prototypes.GoedelT.Equations
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # Gödel's T over rose trees
 
@@ -16,5 +17,3 @@ kernel's denotation: a variant of Gödel's T, the quantifier-free theory of the 
 functionals of finite type, over rose trees. Its statements are proved in the metalogic, about the
 programs' translations.
 -/
-
-set_option doc.verso true

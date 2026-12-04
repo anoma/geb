@@ -24,21 +24,22 @@
   - [17. Mathlib modules moved to new paths](#17-mathlib-modules-moved-to-new-paths)
   - [18. `List.sum_le_card_nsmul` renamed to `List.sum_le_length_nsmul`](#18-listsum_le_card_nsmul-renamed-to-listsum_le_length_nsmul)
   - [19. `ULift.ext` takes its two points implicitly](#19-uliftext-takes-its-two-points-implicitly)
-  - [20. `set_option doc.verso true in` does not scope a module docstring](#20-set_option-docverso-true-in-does-not-scope-a-module-docstring)
-  - [21. `Functor.Elements` refactored into structures](#21-functorelements-refactored-into-structures)
-  - [22. `PFunctor.Obj.mk` named constructor](#22-pfunctorobjmk-named-constructor)
-  - [23. `Relation.EqvGen.mono` stated as an inclusion of relations](#23-relationeqvgenmono-stated-as-an-inclusion-of-relations)
-  - [24. `Decidable` restated as a structure in v4.35](#24-decidable-restated-as-a-structure-in-v435)
-  - [25. `convert` closes function-equation goals that upstream leaves open](#25-convert-closes-function-equation-goals-that-upstream-leaves-open)
-  - [26. Equation lemmas of `decPfStep` time out in v4.29](#26-equation-lemmas-of-decpfstep-time-out-in-v429)
-  - [27. A list element surfaces as `List.get` after a `Prod` match](#27-a-list-element-surfaces-as-listget-after-a-prod-match)
-  - [28. `List.nodup_iff_count_of_mem` added to Lean core](#28-listnodup_iff_count_of_mem-added-to-lean-core)
-  - [29. `unusedArguments` exempts arguments named with a leading underscore](#29-unusedarguments-exempts-arguments-named-with-a-leading-underscore)
-  - [30. `Wiring.force_force` exceeds the default heartbeat limit in v4.29](#30-wiringforce_force-exceeds-the-default-heartbeat-limit-in-v429)
-  - [31. `haveI`/`letI` linter module added in v4.36](#31-haveileti-linter-module-added-in-v436)
-  - [32. Universe level of `ULift.down` left unassigned in v4.29](#32-universe-level-of-uliftdown-left-unassigned-in-v429)
-  - [33. `List.filterMap_congr` takes a list equation in v4.37](#33-listfiltermap_congr-takes-a-list-equation-in-v437)
-  - [34. Equation lemmas keep root `let` bindings in v4.37](#34-equation-lemmas-keep-root-let-bindings-in-v437)
+  - [20. `Functor.Elements` refactored into structures](#20-functorelements-refactored-into-structures)
+  - [21. `PFunctor.Obj.mk` named constructor](#21-pfunctorobjmk-named-constructor)
+  - [22. `Relation.EqvGen.mono` stated as an inclusion of relations](#22-relationeqvgenmono-stated-as-an-inclusion-of-relations)
+  - [23. `Decidable` restated as a structure in v4.35](#23-decidable-restated-as-a-structure-in-v435)
+  - [24. `convert` closes function-equation goals that upstream leaves open](#24-convert-closes-function-equation-goals-that-upstream-leaves-open)
+  - [25. Equation lemmas of `decPfStep` time out in v4.29](#25-equation-lemmas-of-decpfstep-time-out-in-v429)
+  - [26. A list element surfaces as `List.get` after a `Prod` match](#26-a-list-element-surfaces-as-listget-after-a-prod-match)
+  - [27. `List.nodup_iff_count_of_mem` added to Lean core](#27-listnodup_iff_count_of_mem-added-to-lean-core)
+  - [28. `unusedArguments` exempts arguments named with a leading underscore](#28-unusedarguments-exempts-arguments-named-with-a-leading-underscore)
+  - [29. `Wiring.force_force` exceeds the default heartbeat limit in v4.29](#29-wiringforce_force-exceeds-the-default-heartbeat-limit-in-v429)
+  - [30. `haveI`/`letI` linter module added in v4.36](#30-haveileti-linter-module-added-in-v436)
+  - [31. Universe level of `ULift.down` left unassigned in v4.29](#31-universe-level-of-uliftdown-left-unassigned-in-v429)
+  - [32. `List.filterMap_congr` takes a list equation in v4.37](#32-listfiltermap_congr-takes-a-list-equation-in-v437)
+  - [33. Equation lemmas keep root `let` bindings in v4.37](#33-equation-lemmas-keep-root-let-bindings-in-v437)
+  - [34. `linter.longDeclaration` option absent in v4.29](#34-linterlongdeclaration-option-absent-in-v429)
+  - [35. `{name}` role naming a declaration of an excluded module](#35-name-role-naming-a-declaration-of-an-excluded-module)
 - [Updating the patch for a new upstream](#updating-the-patch-for-a-new-upstream)
   - [The no-op condition](#the-no-op-condition)
 - [Module exclusion](#module-exclusion)
@@ -50,7 +51,7 @@
 
 These notes catalogue the categories of change in
 `scripts/geb-mathlib-backport.patch`, which adapts the vendored
-`geb-mathlib` `Geb` source (mathlib `v4.37.0-rc1`) to compile under this
+`geb-mathlib` `Geb` source (mathlib `v4.37.0-rc2`) to compile under this
 repository's `v4.29.0-rc6`. When a refresh fails, check whether the new
 failure matches a category below (extend the corresponding hunk) or is
 genuinely new (decide the adaptation, add a category here).
@@ -790,40 +791,7 @@ genuinely new (decide the adaptation, add a category here).
   on the goal that the mismatch leaves with metavariables.
 - Adaptation: pass the two points as placeholders, `ULift.ext _ _`.
 
-### 20. `set_option doc.verso true in` does not scope a module docstring
-
-- Upstream cause: the modules under `Prototypes/LargeIR/` with
-  several `/-! ... -/` sections (`Basic`, `Code`, `General`,
-  `Grothendieck`, `Morphism`, `Product`) write the leading module
-  docstring under `set_option doc.verso true in` and set the option
-  globally only after it, since the upstream commit that bumped
-  mathlib to `v4.34.0`; `Prototypes/BitStream.lean` and
-  `Prototypes/BitStream/WConstruction.lean` have that form from their
-  addition, as do `Mathlib/Data/PFunctor/Presheaf/Carrier.lean`,
-  `Prototypes/MType/Basic.lean`, and, under `Prototypes/FreeTopos/`,
-  `Elementary.lean`, `Relations.lean`, `Represent.lean`,
-  `Internal/Encoding.lean`, `Internal/Reduce.lean`, and
-  `Internal/Represent.lean`, and, under `Prototypes/Kernel/`,
-  `Annotation.lean`, `Document.lean`, `Durable.lean`, `Eval.lean`,
-  `Holes.lean`, `Identity.lean`, `Markup.lean`, `Modules.lean`,
-  `Printer.lean`, and `Strict.lean`. Under `v4.34` the
-  `in` form applies the
-  option to the module docstring that follows it.
-- v4.29 symptom: `Can't add Verso-format module docs because there is
-  already Markdown-format content present`, reported at the first
-  later `/-! ... -/` section: under `v4.29` the `in` form leaves the
-  leading module docstring in Markdown format, and the later sections,
-  under the global option, are Verso-format, and a module's docs are
-  all of one format. A module with only the leading docstring, such as
-  `Prototypes/LargeIR/Binder.lean` or the `Prototypes/Computability/Triage/`
-  modules, is unaffected.
-- Adaptation: set the option globally before the leading module
-  docstring and delete the later global `set_option`, the form these
-  modules had before the bump. Where a blank line separates the later
-  `set_option` from the docstring above it, one blank line is deleted
-  with it.
-
-### 21. `Functor.Elements` refactored into structures
+### 20. `Functor.Elements` refactored into structures
 
 - Upstream cause: mathlib pull request 43228 (2026-09-03) makes
   `Functor.Elements` a structure with fields `obj` and `val` (from the
@@ -846,7 +814,7 @@ genuinely new (decide the adaptation, add a category here).
   `Subtype.ext`; the seven sites are the module's `base`, `elt`, `mk`,
   `homBase`, `map_homBase_elt`, `homMk`, and `hom_ext`.
 
-### 22. `PFunctor.Obj.mk` named constructor
+### 21. `PFunctor.Obj.mk` named constructor
 
 - Upstream cause: mathlib pull request 43056 (2026-09-03) adds
   `PFunctor.Obj.mk`, a `match_pattern` definition wrapping the
@@ -868,7 +836,7 @@ genuinely new (decide the adaptation, add a category here).
   `mk_sndOfEq`, `Sigma.mk a (x.sndOfEq h)`, whose sigma type unifies
   with the right-hand side's `P α` by the same unfolding.
 
-### 23. `Relation.EqvGen.mono` stated as an inclusion of relations
+### 22. `Relation.EqvGen.mono` stated as an inclusion of relations
 
 - Upstream cause: mathlib pull request 30526 (2026-07-01) restates
   `Relation.EqvGen.mono` from
@@ -884,7 +852,7 @@ genuinely new (decide the adaptation, add a category here).
   `?_` introduces the same two points and witness under either
   statement.
 
-### 24. `Decidable` restated as a structure in v4.35
+### 23. `Decidable` restated as a structure in v4.35
 
 - Upstream cause: Lean pull request 8309 (2026-08-20) restates, in
   Lean core `Init/Prelude.lean`, `Decidable`
@@ -928,7 +896,7 @@ genuinely new (decide the adaptation, add a category here).
   `rfl`. `Bool.beq_eq_decide_eq` states `(a == b) = decide (a = b)` for
   any `LawfulBEq` instance.
 
-### 25. `convert` closes function-equation goals that upstream leaves open
+### 24. `convert` closes function-equation goals that upstream leaves open
 
 - Upstream cause: `CtxRen.lift` in
   `Prototypes/LF/Metatheory/Weakening.lean` and `CtxRenOn.lift` in
@@ -941,7 +909,7 @@ genuinely new (decide the adaptation, add a category here).
 - Adaptation: delete the two bullets, keeping `convert this using 2`
   as the last tactic.
 
-### 26. Equation lemmas of `decPfStep` time out in v4.29
+### 25. Equation lemmas of `decPfStep` time out in v4.29
 
 - Upstream cause: `Prototypes/LF/Topos/Proofs.lean` defines
   `decPfStep` by a `match` on a label and a list of children, with
@@ -963,7 +931,7 @@ genuinely new (decide the adaptation, add a category here).
   at the concrete label, as `ProofSound.lean` already does for the
   constants 55 and 56 by `rfl`.
 
-### 27. A list element surfaces as `List.get` after a `Prod` match
+### 26. A list element surfaces as `List.get` after a `Prod` match
 
 - Upstream cause: `check_cong_same` in
   `Prototypes/LF/Topos/ProofCheck.lean` proves a `List.all` of
@@ -978,7 +946,7 @@ genuinely new (decide the adaptation, add a category here).
 - Adaptation: add `List.get_eq_getElem` to the `simp only` call,
   restoring the `getElem` form the lemmas match.
 
-### 28. `List.nodup_iff_count_of_mem` added to Lean core
+### 27. `List.nodup_iff_count_of_mem` added to Lean core
 
 - Upstream cause: Lean pull request 12166 (2026-07-22) adds
   `List.nodup_iff_count_of_mem : l.Nodup ↔ ∀ a ∈ l, count a l = 1` to
@@ -995,7 +963,7 @@ genuinely new (decide the adaptation, add a category here).
   `import Mathlib.Data.Fin.SuccPred`, as in category 14. The import is
   not `public`, since only a proof uses the lemma.
 
-### 29. `unusedArguments` exempts arguments named with a leading underscore
+### 28. `unusedArguments` exempts arguments named with a leading underscore
 
 - Upstream cause: batteries pull request 1834 (2026-06-17) makes the
   `unusedArguments` env-linter skip arguments whose names begin with
@@ -1010,7 +978,7 @@ genuinely new (decide the adaptation, add a category here).
 - Adaptation: insert `@[nolint unusedArguments]` between each
   declaration's docstring and its `def` keyword, as in category 13.
 
-### 30. `Wiring.force_force` exceeds the default heartbeat limit in v4.29
+### 29. `Wiring.force_force` exceeds the default heartbeat limit in v4.29
 
 - Upstream cause: `force_force` in
   `Prototypes/InteractionNet/WiringSplice.lean`, whose proof ends with
@@ -1023,7 +991,7 @@ genuinely new (decide the adaptation, add a category here).
   declaration's docstring, followed by the explanatory comment that
   mathlib's `linter.style.maxHeartbeats` requires.
 
-### 31. `haveI`/`letI` linter module added in v4.36
+### 30. `haveI`/`letI` linter module added in v4.36
 
 - Upstream cause: mathlib pull request 41657 (2026-07-29) adds
   `Mathlib/Tactic/Linter/HaveILetI.lean`, which registers the
@@ -1039,7 +1007,7 @@ genuinely new (decide the adaptation, add a category here).
 - Adaptation: delete the import. The module supplies no declaration the
   file names, and the core tactics elaborate the same terms.
 
-### 32. Universe level of `ULift.down` left unassigned in v4.29
+### 31. Universe level of `ULift.down` left unassigned in v4.29
 
 - Upstream cause: `Prototypes/FreeTopos/ArrowValue.lean`'s
   `exists_arrVal_of_dom_cod` recovers a type from the value of an object
@@ -1053,7 +1021,7 @@ genuinely new (decide the adaptation, add a category here).
   `ChosenTopos.{u, v}` as `ULift.{v} T.Obj`, and `relTopos` is a
   `ChosenTopos.{1, 0}`.
 
-### 33. `List.filterMap_congr` takes a list equation in v4.37
+### 32. `List.filterMap_congr` takes a list equation in v4.37
 
 - Upstream cause: mathlib pull request 44093 (2026-11-19) restates
   `List.filterMap_congr` with two lists `l l'` and a leading hypothesis
@@ -1065,7 +1033,7 @@ genuinely new (decide the adaptation, add a category here).
   argument, `h : ∀ x ∈ l, f x = g x`, is expected.
 - Adaptation: delete the `rfl` argument at both sites.
 
-### 34. Equation lemmas keep root `let` bindings in v4.37
+### 33. Equation lemmas keep root `let` bindings in v4.37
 
 - Upstream cause: Lean pull request 16208 (v4.37.0-rc1) keeps the
   `have` and `let` bindings at the root of an equation lemma's
@@ -1078,6 +1046,47 @@ genuinely new (decide the adaptation, add a category here).
   states `inst.eq_1` with every `let` already substituted, so the
   rewrite leaves nothing for `dsimp only` to reduce.
 - Adaptation: delete the `dsimp only`.
+
+### 34. `linter.longDeclaration` option absent in v4.29
+
+- Upstream cause: mathlib pull request 45388 (2026-11-27) adds
+  `Mathlib/Tactic/Linter/LongDeclaration.lean`, which registers the
+  `linter.longDeclaration` option and the linter it enables, a warning
+  on a command of more than 200 lines of code. Upstream writes
+  `set_option linter.longDeclaration false in` before such commands in
+  `Mathlib/Data/PFunctor/IndRec/Category.lean` and, under
+  `Prototypes/`, `FreeTopos/Internal/Development.lean`,
+  `FreeTopos/Internal/Proofs.lean`, `Kernel/Eval.lean`,
+  `LF/Metatheory/Substitution.lean`, `LF/Topos/Adequacy.lean`,
+  `LF/Topos/Complete.lean`, `LF/Topos/Compose.lean`,
+  `LF/Topos/Telescope.lean`, and `PresheafIRUniv/Basic.lean`.
+- v4.29 symptom: ``Unknown option `linter.longDeclaration` `` at each
+  such `set_option`, repeated by every linter that runs on the command.
+- Adaptation: delete each `set_option linter.longDeclaration false in`
+  line. The pinned mathlib has no such linter, so nothing remains to
+  suppress.
+
+### 35. `{name}` role naming a declaration of an excluded module
+
+- Upstream cause: the module docstrings of the index modules
+  `Prototypes/InteractionNet.lean`, `Prototypes/FreeTopos/Tactics.lean`,
+  and `Prototypes/Computability/SizeBounded/Machine.lean`, written as
+  Verso markup under `set_option doc.verso true`, name in `{name}`
+  roles the six `Geb.InteractionNet.Kernel` theorems
+  `graph_normalizes_of_infer`, `graph_terminates_of_infer`,
+  `graph_result_eq_of_infer`, `graphRun_of_infer`,
+  `graphRun_result_eq_of_infer`, and `graphRun_of_load`,
+  `Geb.FreeTopos.Internal.byNorm`, and `Turing.MultiTapeTM`
+  respectively. Each is declared in a module that
+  [Module exclusion](#module-exclusion) removes, while the index
+  module survives with its import of that module deleted.
+- v4.29 symptom: `Unknown constant` at each such span: the role
+  resolves the constant it names, and the constant is absent.
+- Adaptation: rewrite each such span to a `{lit}` span, which renders
+  the same text without resolving it, as the refresh script's pass of
+  category 1 does for `GebMeta` declarations. That pass identifies its
+  spans by the `GebMeta.` prefix; a declaration of an excluded module
+  carries no such prefix, so the rewrite is a patch hunk.
 
 ## Updating the patch for a new upstream
 
@@ -1315,7 +1324,8 @@ The rules then exclude the following.
   `Kernel.Image`, and `Kernel.ManifestCommand` imports `Kernel.Command`;
   `FreeTopos.Tactics.Hypotheses` and `FreeTopos.Tactics.Induction`
   import `FreeTopos.Translation`, `FreeTopos.Tactics.Search` imports
-  both, and `FreeTopos.Tactics.Trees` imports `FreeTopos.Tactics.Search`;
+  both, `FreeTopos.Tactics.Trees` imports `FreeTopos.Tactics.Search`,
+  and `FreeTopos.Tactics.Members` imports `FreeTopos.Tactics.Trees`;
   and
   `FreeTopos.TranslationLibrary`, `FreeTopos.TranslationKernel`,
   `FreeTopos.TranslationSound`, and

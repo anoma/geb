@@ -8,7 +8,8 @@ module
 public import Geb.Prototypes.Computability.SizeBounded.Logspace.WTree.Nodes
 public import Geb.Prototypes.Computability.SizeBounded.Logspace.WTree.Children
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # The recognizer of the W-trees of a coded signature
 
@@ -39,8 +40,6 @@ what a logarithmic-space machine keeps.
 
 W-type, slice polynomial functor, bitstring, recognizer, logspace
 -/
-
-set_option doc.verso true
 
 namespace Geb.SizeBounded.Logspace.WTree
 

@@ -8,7 +8,8 @@ module
 public import Geb.Prototypes.PartialHorn.Development
 public import Geb.Prototypes.PartialHorn.Shared
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # Sharing the terms of a development
 
@@ -33,8 +34,6 @@ conversion is not trusted: the shared development it produces is checked by
 
 partial Horn logic, proof certificate, hash consing, sharing
 -/
-
-set_option doc.verso true
 
 @[expose] public section
 

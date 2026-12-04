@@ -7,7 +7,8 @@ module
 
 public import Geb.Prototypes.CanonicalSExpr
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # File I/O for canonical S-expressions
 
@@ -36,8 +37,6 @@ to obtain a binary tree, or pass {name}`Geb.Ast.toRose` to the rose writer.
 
 canonical S-expression, file I/O, binary tree, rose tree
 -/
-
-set_option doc.verso true
 
 public section
 

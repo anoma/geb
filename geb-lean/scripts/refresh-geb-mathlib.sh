@@ -134,6 +134,7 @@ EXCLUDED_MODULES=(
   Geb.Prototypes.FreeTopos.Literals
   Geb.Prototypes.FreeTopos.Tactics.Hypotheses
   Geb.Prototypes.FreeTopos.Tactics.Induction
+  Geb.Prototypes.FreeTopos.Tactics.Members
   Geb.Prototypes.FreeTopos.Tactics.Reduction
   Geb.Prototypes.FreeTopos.Tactics.Search
   Geb.Prototypes.FreeTopos.Tactics.Trees

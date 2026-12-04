@@ -8,7 +8,8 @@ module
 public import Geb.Prototypes.ConcreteSyntax
 public import Geb.Prototypes.RoseTree.Basic
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # The syntax of canonical LF
 
@@ -54,8 +55,6 @@ it is the index on which hereditary substitution recurses.
 
 logical framework, LF, canonical forms, spine form, de Bruijn index
 -/
-
-set_option doc.verso true
 
 @[expose] public section
 

@@ -8,7 +8,8 @@ module
 public import Geb.Prototypes.InteractionNet.Wiring
 public import Mathlib.Logic.Equiv.Sum
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # Renaming two allocated graph components
 
@@ -27,8 +28,6 @@ summands of the endpoint type and preserves the original graph's endpoints.
 
 interaction net, allocation, sum, renaming
 -/
-
-set_option doc.verso true
 
 @[expose] public section
 

@@ -7,7 +7,8 @@ module
 
 public import Geb.Prototypes.Kernel.Subst
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # Filling a contextual hole
 
@@ -36,8 +37,6 @@ The globals and context have the same interpretation as in {name}`Geb.Kernel.inf
 
 contextual hole, substitution, kernel, denotational semantics
 -/
-
-set_option doc.verso true
 
 @[expose] public section
 

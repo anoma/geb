@@ -8,7 +8,8 @@ module
 public import Geb.Prototypes.Kernel.Durable
 public import Geb.Prototypes.Kernel.Modules
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # Manifests
 
@@ -50,8 +51,6 @@ rejects a profile it does not read ({name}`Geb.Kernel.Document.Profile.parse`).
 
 bootstrap, manifest, edition, program
 -/
-
-set_option doc.verso true
 
 public section
 

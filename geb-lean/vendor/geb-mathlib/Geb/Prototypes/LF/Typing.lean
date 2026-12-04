@@ -7,7 +7,8 @@ module
 
 public import Geb.Prototypes.LF.HSubst
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # The judgments of canonical LF
 
@@ -53,8 +54,6 @@ contexts and signatures (Figure 2) check each declaration in the scope of those 
 
 logical framework, LF, bidirectional typing, canonical forms, signature
 -/
-
-set_option doc.verso true
 
 @[expose] public section
 

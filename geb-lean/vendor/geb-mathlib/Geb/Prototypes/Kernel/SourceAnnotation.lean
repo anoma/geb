@@ -10,7 +10,8 @@ public import Geb.Prototypes.Kernel.Annotation
 public import Geb.Prototypes.Kernel.Durable
 public import Geb.Prototypes.Kernel.Reader
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # Source annotations of kernel definitions
 
@@ -56,8 +57,6 @@ through type abbreviations or the character encoding of quoted atoms.
 
 kernel, source, binder, comment, annotation, vertex
 -/
-
-set_option doc.verso true
 
 @[expose] public section
 

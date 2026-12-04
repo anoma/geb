@@ -7,7 +7,8 @@ module
 
 public import Geb.Prototypes.LF.Topos.Adequacy
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # The decoding of the proofs of the representation of the internal language
 
@@ -58,8 +59,6 @@ checker types is the decoding of a term or built from such by the language's ter
 
 logical framework, LF, adequacy, proof, derivation, internal language
 -/
-
-set_option doc.verso true
 
 @[expose] public section
 

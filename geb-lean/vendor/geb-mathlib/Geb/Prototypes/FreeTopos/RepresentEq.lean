@@ -7,7 +7,8 @@ module
 
 public import Geb.Prototypes.FreeTopos.Represent
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # The representation of equality
 
@@ -38,8 +39,6 @@ by themselves.
 
 functional relation, logical relation, representation, equality, subobject classifier
 -/
-
-set_option doc.verso true
 
 @[expose] public section
 

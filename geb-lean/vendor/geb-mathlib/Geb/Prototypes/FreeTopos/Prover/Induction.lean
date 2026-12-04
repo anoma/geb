@@ -7,7 +7,8 @@ module
 
 public import Geb.Prototypes.FreeTopos.Prover.Tactic
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # Induction in the prover for the theory of an elementary topos
 
@@ -34,8 +35,6 @@ the arrows are then the evaluations of their curryings.
 
 elementary topos, induction, recursion, proof certificate
 -/
-
-set_option doc.verso true
 
 @[expose] public section
 

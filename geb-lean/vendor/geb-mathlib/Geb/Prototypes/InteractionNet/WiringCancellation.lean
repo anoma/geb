@@ -9,7 +9,8 @@ module
 public import Geb.Prototypes.InteractionNet.WiringSubdivision
 public import Geb.Prototypes.InteractionNet.WiringCompose
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # Closing a distinguished pair of wire endpoints
 
@@ -30,8 +31,6 @@ space after its distinguished pair has been forced.
 
 interaction net, wire, splice, cancellation, closed component
 -/
-
-set_option doc.verso true
 
 @[expose] public section
 

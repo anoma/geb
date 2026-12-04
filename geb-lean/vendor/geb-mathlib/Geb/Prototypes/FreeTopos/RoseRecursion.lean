@@ -7,7 +7,8 @@ module
 
 public import Geb.Prototypes.FreeTopos.Recursion
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # The folds of rose trees with a parameter
 
@@ -51,8 +52,6 @@ lists.
 
 elementary topos, rose tree, initial algebra, strong functor, parametrised recursion
 -/
-
-set_option doc.verso true
 
 @[expose] public section
 

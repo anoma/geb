@@ -11,7 +11,8 @@ public import Geb.Prototypes.LF.Topos.Theorems
 import Mathlib.Data.Nat.Cast.Order.Basic -- shake: keep
 import Mathlib.Tactic.NormNum
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # The soundness of the decoding of proofs
 
@@ -64,8 +65,6 @@ substitution of a proof, whose variable they do not mention ({lit}`hsubWith_vacu
 
 logical framework, LF, adequacy, soundness, proof, derivation, internal language
 -/
-
-set_option doc.verso true
 
 @[expose] public section
 

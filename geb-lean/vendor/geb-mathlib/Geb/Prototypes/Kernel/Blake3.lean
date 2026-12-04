@@ -10,7 +10,8 @@ public import Mathlib.Tactic.Attr.Core
 public import Mathlib.Tactic.ToDual
 public import Aesop
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # BLAKE3
 
@@ -35,8 +36,6 @@ official test vectors.
 
 hash, BLAKE3, content identity
 -/
-
-set_option doc.verso true
 
 @[expose] public section
 

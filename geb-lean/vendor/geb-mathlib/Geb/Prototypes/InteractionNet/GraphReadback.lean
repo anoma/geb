@@ -10,7 +10,8 @@ public import Geb.Prototypes.InteractionNet.WiringIndex
 public import Geb.Prototypes.RoseTree.Basic
 public import Geb.Mathlib.Data.FinEnum
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # Reading constructor trees from port graphs
 
@@ -34,8 +35,6 @@ every cell exactly once, checked by a duplicate-free visit list of the required 
 
 interaction net, graph, read-back, tree, constructor, renaming
 -/
-
-set_option doc.verso true
 
 @[expose] public section
 

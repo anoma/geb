@@ -6,10 +6,10 @@ Authors: Terence Rokop
 module
 
 public import Geb.Prototypes.InteractionNet.PortNet
-public import Mathlib.Data.Finset.Attr
 public import Mathlib.Tactic.SetLike
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # Disjoint union of two port nets
 
@@ -24,8 +24,6 @@ disjoint union of their matchings, and its closed-wire count is the sum of their
 
 interaction net, graph, disjoint union, boundary, cell
 -/
-
-set_option doc.verso true
 
 @[expose] public section
 

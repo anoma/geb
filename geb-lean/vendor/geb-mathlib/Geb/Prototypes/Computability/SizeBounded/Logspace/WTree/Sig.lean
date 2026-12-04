@@ -10,7 +10,8 @@ public import Geb.Prototypes.Computability.SizeBounded.Logspace.WTree.Spell
 public import Geb.Prototypes.Computability.SizeBounded.Logspace.WTree.Numeral
 public import Geb.Prototypes.Computability.SizeBounded.Basic
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # The algebra's own signature as a coded signature
 
@@ -43,8 +44,6 @@ and the order of a shape's directions compute by unfolding.
 
 size-bounded algebra, signature, code
 -/
-
-set_option doc.verso true
 
 namespace Geb.SizeBounded.Logspace.WTree.Sig
 

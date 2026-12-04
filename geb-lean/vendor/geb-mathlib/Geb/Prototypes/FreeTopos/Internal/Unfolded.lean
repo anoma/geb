@@ -8,7 +8,8 @@ module
 public import Geb.Prototypes.FreeTopos.Internal.Development
 public import Geb.Prototypes.PartialHorn.WellFormed
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # A valid formula, unfolded, is true in the models of the theory
 
@@ -40,8 +41,6 @@ relations, is its unfolded arrow's value.
 
 internal language, development, soundness, definitional extension
 -/
-
-set_option doc.verso true
 
 @[expose] public section
 

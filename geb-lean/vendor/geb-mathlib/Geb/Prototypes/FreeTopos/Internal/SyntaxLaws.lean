@@ -7,7 +7,8 @@ module
 
 public import Geb.Prototypes.FreeTopos.Internal.Inversion
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # The laws of renaming and substitution
 
@@ -56,8 +57,6 @@ node is a variable, an abstraction, a fold, or plain, renaming and substituting 
 
 internal language, de Bruijn indices, renaming, substitution, monad laws
 -/
-
-set_option doc.verso true
 
 @[expose] public section
 

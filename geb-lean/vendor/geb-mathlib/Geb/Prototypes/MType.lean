@@ -13,7 +13,8 @@ public import Geb.Prototypes.MType.Hereditary
 public import Geb.Prototypes.MType.Slice
 public import Geb.Prototypes.MType.Presheaf
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # M-types constructed from W-types
 

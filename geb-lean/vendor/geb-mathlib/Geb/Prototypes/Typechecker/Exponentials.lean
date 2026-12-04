@@ -8,7 +8,8 @@ module
 public import Geb.Prototypes.Typechecker.Products
 
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # Exponentials from extensional function codes
 
@@ -84,7 +85,6 @@ and the abstract criterion are formalized here.
 
 decision problem, exponential, function code, evaluation, currying
 -/
-set_option doc.verso true
 
 @[expose] public section
 

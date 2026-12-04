@@ -9,7 +9,8 @@ module
 public import Geb.Prototypes.Computability.SizeBounded.Logspace.WTree.BitFold
 public import Geb.Prototypes.Computability.SizeBounded.Logspace.WTree.NumBits
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # Comparing numerals and reading one into a counter
 
@@ -49,8 +50,6 @@ truth tables on flags, {lit}`tt2` and {lit}`tt3`, and conditionals on flags.
 
 logspace, binary numeral, comparison, counter
 -/
-
-set_option doc.verso true
 
 namespace Geb.SizeBounded.Logspace.WTree.NumArith
 

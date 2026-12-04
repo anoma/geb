@@ -9,7 +9,8 @@ module
 public import Geb.Prototypes.Computability.SizeBounded.Combinators
 public import Geb.Prototypes.Computability.BitTree.Encoding
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # The bit-tree recognizer in the non-size-increasing algebra
 
@@ -88,8 +89,6 @@ is zero in the two terminal modes, where the count is not read.
 non-size-increasing, simultaneous recursion on notation, binary tree, bitstring,
 recognizer, linear time
 -/
-
-set_option doc.verso true
 
 namespace Geb.SizeBounded
 

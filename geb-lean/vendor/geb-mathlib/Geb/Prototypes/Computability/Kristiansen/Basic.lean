@@ -7,7 +7,8 @@ module
 
 public import Geb.Prototypes.Computability.SizeBounded.Combinators
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # Kristiansen's word algebra
 
@@ -42,8 +43,6 @@ parameters, in that order.
 
 function algebra, simultaneous recursion on notation, bitstring, logspace
 -/
-
-set_option doc.verso true
 
 namespace Geb.Kristiansen
 

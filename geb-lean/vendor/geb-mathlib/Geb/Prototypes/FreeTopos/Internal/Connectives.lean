@@ -8,7 +8,8 @@ module
 public import Geb.Prototypes.FreeTopos.Internal.Logic
 public import Geb.Prototypes.FreeTopos.Internal.Soundness
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # The meaning of the connectives in a model
 
@@ -55,8 +56,6 @@ determines is named by the relation, and constructed in every model from the cla
 
 internal language, Kripke–Joyal semantics, unique choice, description, local set theory
 -/
-
-set_option doc.verso true
 
 @[expose] public section
 

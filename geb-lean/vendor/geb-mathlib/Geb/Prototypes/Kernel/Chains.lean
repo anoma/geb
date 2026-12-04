@@ -8,7 +8,8 @@ module
 public import Geb.Prototypes.Kernel.Document
 public import Geb.Prototypes.Kernel.Modules
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # Chains of bindings and of tests in source documents
 
@@ -55,8 +56,6 @@ bindings before a malformed one being kept by {name}`Geb.Kernel.letChain` either
 
 S-expression, source conversion, sequential binding, conditional, formatter
 -/
-
-set_option doc.verso true
 
 @[expose] public section
 

@@ -7,7 +7,8 @@ module
 
 public import Geb.Mathlib.Data.PFunctor.Presheaf.Decidable
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # Local tests for presheaf W-tree recognition
 
@@ -37,8 +38,6 @@ implementation. An implementation on words can revisit subtree spans instead.
 
 presheaf, W-type, recognizer, hereditary naturality, subtree
 -/
-
-set_option doc.verso true
 
 @[expose] public section
 

@@ -7,7 +7,8 @@ module
 
 public import Geb.Prototypes.Computability.SizeBounded.Logspace.WTree.NumArith
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # Checking a numeral against a sum
 
@@ -42,8 +43,6 @@ The check accepts when the flag is set and the carry out is clear.
 
 logspace, binary numeral, addition, ripple carry
 -/
-
-set_option doc.verso true
 
 namespace Geb.SizeBounded.Logspace.WTree.NumSum
 

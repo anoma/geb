@@ -15,7 +15,8 @@ public import Geb.Prototypes.PartialHorn.Share
 public import Geb.Prototypes.PartialHorn.Shared
 public import Geb.Prototypes.PartialHorn.WellFormed
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # Partial Horn logic
 
@@ -26,5 +27,3 @@ the theorems before them, definitional
 extensions of theories, the one-point model, and certificates over a store of shared terms. The
 metalogic's presentation of the free elementary topos is a partial Horn theory.
 -/
-
-set_option doc.verso true

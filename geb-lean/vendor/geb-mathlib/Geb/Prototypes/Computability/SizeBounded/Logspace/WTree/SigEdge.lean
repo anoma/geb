@@ -8,7 +8,8 @@ module
 
 public import Geb.Prototypes.Computability.SizeBounded.Logspace.WTree.SigLabel
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # The edge check of the algebra's signature as an expression
 
@@ -48,8 +49,6 @@ test of the counter for two.
 
 logspace, size-bounded algebra, edge, recognizer
 -/
-
-set_option doc.verso true
 
 namespace Geb.SizeBounded.Logspace.WTree.SigEdge
 

@@ -9,7 +9,8 @@ module
 public import Geb.Prototypes.PartialHorn.Development
 public import Geb.Prototypes.PartialHorn.Point
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # The term model and completeness
 
@@ -58,8 +59,6 @@ they keep them equations of terms of one sort.
 
 partial Horn logic, term model, completeness, provable equality, quotient
 -/
-
-set_option doc.verso true
 
 @[expose] public section
 

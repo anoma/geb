@@ -10,7 +10,8 @@ public import Geb.Prototypes.Computability.SizeBounded.Logspace.WTree.ExprBase
 public import Geb.Prototypes.Computability.SizeBounded.Logspace.EliasTree.Correct
 public import Geb.Prototypes.Computability.SizeBounded.Logspace.WTree.Nodes
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # The scan over the nodes as a successor-free expression
 
@@ -63,8 +64,6 @@ computes the scan whose check is the expression's, read as a flag.
 
 logspace, simultaneous recursion on notation, W-type, recognizer
 -/
-
-set_option doc.verso true
 
 namespace Geb.SizeBounded.Logspace.WTree.NodeExpr
 

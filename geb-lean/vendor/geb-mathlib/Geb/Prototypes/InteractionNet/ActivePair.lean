@@ -8,7 +8,8 @@ module
 public import Geb.Prototypes.InteractionNet.PortNet
 public import Geb.Prototypes.InteractionNet.WiringSplice
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # Active pairs of cells
 
@@ -36,8 +37,6 @@ cells, even when their auxiliary ports are connected to one another.
 
 interaction net, active pair, principal port, disjointness
 -/
-
-set_option doc.verso true
 
 @[expose] public section
 

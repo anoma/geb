@@ -10,7 +10,8 @@ public import Geb.Prototypes.FreeTopos.Internal.Derivation
 public import Geb.Prototypes.FreeTopos.Internal.Square
 public import Geb.Prototypes.FreeTopos.Classifier
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # The soundness of the internal language's rewritings
 
@@ -59,8 +60,6 @@ environment factors through.
 
 internal language, soundness, proof checker, subobject classifier
 -/
-
-set_option doc.verso true
 
 @[expose] public section
 
