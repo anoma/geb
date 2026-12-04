@@ -9,7 +9,8 @@ module
 public import Geb.Mathlib.Data.PFunctor.Presheaf.W
 
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # Presheaf polynomial functors with free arities
 
@@ -60,8 +61,6 @@ nodes of the shapes on trees ({lit}`FreeArity.W_induction`).
 
 polynomial functor, presheaf, parametric right adjoint, free arity, representable
 -/
-
-set_option doc.verso true
 
 @[expose] public section
 

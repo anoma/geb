@@ -9,7 +9,8 @@ module
 public import Geb.Prototypes.Computability.SizeBounded.Logspace.SuffixCounter
 public import Geb.Prototypes.Computability.SizeBounded.Logspace.EliasTree.Scanner
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # The Elias-length tree recognizer as a successor-free expression
 
@@ -62,8 +63,6 @@ requires. The step reads the current bit from the head of the unread input.
 logspace, simultaneous recursion on notation, Elias delta code, binary tree,
 recognizer
 -/
-
-set_option doc.verso true
 
 namespace Geb.SizeBounded.Logspace.EliasTree
 

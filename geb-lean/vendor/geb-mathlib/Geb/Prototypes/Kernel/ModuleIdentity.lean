@@ -8,7 +8,8 @@ module
 public import Geb.Prototypes.Kernel.Identity
 public import Geb.Prototypes.Kernel.Modules
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # Identities of modules
 
@@ -39,8 +40,6 @@ are expanded where they are used and have no identifiers of their own.
 
 content identity, module, CID, Merkle tree
 -/
-
-set_option doc.verso true
 
 @[expose] public section
 

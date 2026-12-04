@@ -8,7 +8,8 @@ module
 public import Geb.Prototypes.LF.Metatheory.Weakening
 public import Mathlib.Data.List.Infix
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # Scoping
 
@@ -38,8 +39,6 @@ and each child is judged in the context extended by as many types as the node bi
 
 logical framework, LF, scoping, closed term
 -/
-
-set_option doc.verso true
 
 @[expose] public section
 

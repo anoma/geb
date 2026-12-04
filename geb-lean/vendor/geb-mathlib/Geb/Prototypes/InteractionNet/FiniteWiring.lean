@@ -10,7 +10,8 @@ public import Geb.Prototypes.InteractionNet.ArrayWiring
 public import Geb.Prototypes.InteractionNet.WiringGlue
 public import Mathlib.Data.FinEnum
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # Materialized finite graph assembly
 
@@ -32,8 +33,6 @@ exactly with abstract gluing, including the count of closed wires.
 
 interaction net, graph, assembly, array, gluing, refinement
 -/
-
-set_option doc.verso true
 
 @[expose] public section
 

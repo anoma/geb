@@ -8,7 +8,8 @@ module
 public import Geb.Prototypes.InteractionNet.GraphReadback
 public import Geb.Prototypes.InteractionNet.GraphRuntimeAdequacy
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # Schedule-independent tree observations
 
@@ -32,8 +33,6 @@ normal form reachable from the same input graph.
 
 interaction net, confluence, schedule, observation, tree, read-back, runtime
 -/
-
-set_option doc.verso true
 
 @[expose] public section
 

@@ -8,7 +8,8 @@ module
 public import Geb.Prototypes.InteractionNet.OpenPair
 public import Mathlib.Data.FinEnum
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # Ranks of the cells remaining after a contraction
 
@@ -34,8 +35,6 @@ comparisons, where an enumeration filtering the cells finds a rank by searching 
 
 interaction net, contraction, enumeration, rank
 -/
-
-set_option doc.verso true
 
 @[expose] public section
 

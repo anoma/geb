@@ -7,7 +7,8 @@ module
 
 public import Geb.Prototypes.FreeTopos.Prover.Rewrite
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # Tactics of the prover for the theory of an elementary topos
 
@@ -32,8 +33,6 @@ sequent is proved in its own scope and added to the development, so that later p
 
 elementary topos, tactic, proof certificate
 -/
-
-set_option doc.verso true
 
 @[expose] public section
 

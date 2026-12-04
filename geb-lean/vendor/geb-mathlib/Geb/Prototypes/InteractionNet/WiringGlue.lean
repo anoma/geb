@@ -10,7 +10,8 @@ public import Geb.Prototypes.InteractionNet.WiringSplice
 public import Mathlib.Logic.Embedding.Basic
 public import Mathlib.Tactic.TypeStar
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # Gluing a finite family of wires
 
@@ -38,8 +39,6 @@ form of finite boundary gluing, including the loops in \[DeFalco2010\], Definiti
 
 interaction net, gluing, wire, closed loop, permutation
 -/
-
-set_option doc.verso true
 
 @[expose] public section
 

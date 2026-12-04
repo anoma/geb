@@ -9,7 +9,8 @@ module
 public import Geb.Prototypes.LF.Topos.Telescope
 import Mathlib.Tactic.NormNum
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # The soundness and completeness of the encoding of terms
 
@@ -36,8 +37,6 @@ telescope.
 
 logical framework, LF, adequacy, Mitchell–Bénabou language
 -/
-
-set_option doc.verso true
 
 @[expose] public section
 

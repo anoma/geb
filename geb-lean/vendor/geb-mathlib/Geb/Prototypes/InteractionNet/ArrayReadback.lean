@@ -9,7 +9,8 @@ public import Geb.Prototypes.InteractionNet.ArrayWiring
 public import Geb.Prototypes.InteractionNet.InverseTable
 public import Geb.Prototypes.InteractionNet.WiringEmbedding
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # Compacting the live endpoints of a partner array
 
@@ -33,8 +34,6 @@ specification and preserves every live wire.
 
 interaction net, runtime, compaction, array, read-back, refinement
 -/
-
-set_option doc.verso true
 
 @[expose] public section
 

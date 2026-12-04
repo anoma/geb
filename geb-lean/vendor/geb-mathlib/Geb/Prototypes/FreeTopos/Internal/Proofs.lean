@@ -3,12 +3,14 @@ Copyright (c) 2026 Terence Rokop. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Terence Rokop
 -/
+-- Modified from geb-mathlib by scripts/geb-mathlib-backport.patch.
 module
 
 public import Geb.Prototypes.FreeTopos.Coequalizers
 public import Geb.Prototypes.FreeTopos.Internal.Soundness
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # The soundness of the internal language's proofs
 
@@ -68,8 +70,6 @@ compilations of the language's ({lit}`cert_sound`).
 
 internal language, soundness, proof checker, induction, subobject classifier
 -/
-
-set_option doc.verso true
 
 @[expose] public section
 

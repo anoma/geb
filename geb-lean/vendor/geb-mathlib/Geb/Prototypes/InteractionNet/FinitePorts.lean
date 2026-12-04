@@ -10,7 +10,8 @@ public import Geb.Prototypes.InteractionNet.InverseTable
 public import Mathlib.Data.FinEnum
 public import Mathlib.Logic.Equiv.Fin.Basic
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # Finite ordinal indices for ports
 
@@ -47,8 +48,6 @@ a function into the function that applies it, where it would be computed at each
 
 interaction net, port, finite enumeration, array index
 -/
-
-set_option doc.verso true
 
 @[expose] public section
 

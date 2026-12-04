@@ -10,7 +10,8 @@ public import Geb.Prototypes.LF.HSubst
 public import Geb.Prototypes.LF.Metatheory.Rename
 public import Geb.Prototypes.PartialHorn.Basic
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # Hereditary substitution and renaming
 
@@ -53,8 +54,6 @@ hereditary substitution under weakening and exchange (\[HarperLicata2007\], Lemm
 
 logical framework, LF, hereditary substitution, renaming, weakening
 -/
-
-set_option doc.verso true
 
 @[expose] public section
 

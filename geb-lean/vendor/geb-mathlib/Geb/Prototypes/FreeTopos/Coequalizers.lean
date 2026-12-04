@@ -7,7 +7,8 @@ module
 
 public import Geb.Prototypes.FreeTopos.Recursion
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # The coequalizers of a model of the theory
 
@@ -36,8 +37,6 @@ projection.
 
 elementary topos, coequalizer, epimorphism, model
 -/
-
-set_option doc.verso true
 
 @[expose] public section
 

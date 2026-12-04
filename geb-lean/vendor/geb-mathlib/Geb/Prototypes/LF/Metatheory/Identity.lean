@@ -8,7 +8,8 @@ module
 public import Geb.Prototypes.LF.Metatheory.Substitution
 public import Geb.Prototypes.LF.Rewrite
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # The identity principles of canonical LF
 
@@ -53,8 +54,6 @@ codomain.
 
 logical framework, LF, hereditary substitution, η-expansion, identity substitution
 -/
-
-set_option doc.verso true
 
 @[expose] public section
 

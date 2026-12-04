@@ -9,7 +9,8 @@ public import Geb.Prototypes.FreeTopos.Converse
 public import Geb.Prototypes.FreeTopos.Relations
 public import Geb.Prototypes.PartialHorn.Development
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # Lean's functions in the topos of functional relations
 
@@ -39,8 +40,6 @@ a theorem of Lean about functions.
 
 functional relation, graph of a function, model, soundness, elementary topos
 -/
-
-set_option doc.verso true
 
 @[expose] public section
 

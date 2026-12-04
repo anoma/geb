@@ -9,7 +9,8 @@ public import Geb.Prototypes.Computability.SizeBounded.Cost
 public import Geb.Mathlib.Data.Vector.OfFn
 public import Mathlib.Lean.Thunk
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # The evaluator with sharing
 
@@ -60,8 +61,6 @@ the word costs a further factor of the word's length.
 non-size-increasing, simultaneous recursion on notation, evaluator, sharing,
 thunk
 -/
-
-set_option doc.verso true
 
 namespace Geb.SizeBounded
 

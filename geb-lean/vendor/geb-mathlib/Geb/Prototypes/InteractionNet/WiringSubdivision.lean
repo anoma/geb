@@ -8,7 +8,8 @@ module
 
 public import Geb.Prototypes.InteractionNet.WiringEmbedding
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # Inserting a wire before an endpoint
 
@@ -31,8 +32,6 @@ variable fragment is attached to a replacement root.
 
 interaction net, wire, subdivision, substitution, cancellation
 -/
-
-set_option doc.verso true
 
 @[expose] public section
 

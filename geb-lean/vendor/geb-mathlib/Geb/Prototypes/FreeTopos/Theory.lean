@@ -7,7 +7,8 @@ module
 
 public import Geb.Prototypes.PartialHorn.Basic
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # The partial Horn theory of an elementary topos with data objects
 
@@ -55,8 +56,6 @@ equalizer is the monomorphism's characteristic map.
 elementary topos, essentially algebraic theory, partial Horn logic, natural numbers object,
 initial algebra
 -/
-
-set_option doc.verso true
 
 @[expose] public section
 

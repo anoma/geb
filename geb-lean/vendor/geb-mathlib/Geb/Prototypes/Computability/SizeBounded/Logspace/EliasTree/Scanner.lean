@@ -9,7 +9,8 @@ module
 public import Geb.Prototypes.Computability.BitTree.Elias.Scanner
 import Mathlib.Tactic.SplitIfs
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # The Elias-length scanner on monotone counters
 
@@ -59,8 +60,6 @@ comparisons of end segments require.
 
 Elias delta code, streaming recognizer, monotone counter, logspace
 -/
-
-set_option doc.verso true
 
 namespace Geb.SizeBounded.Logspace.EliasTree
 

@@ -9,7 +9,8 @@ public import Geb.Prototypes.FreeTopos.Internal.Sorting
 public import Geb.Prototypes.PartialHorn.Point
 public import Geb.Prototypes.FreeTopos.Internal.Substitution
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # Unfolding the definitions and the compilation
 
@@ -53,8 +54,6 @@ are declared in a development.
 
 internal language, definition, unfolding, compilation
 -/
-
-set_option doc.verso true
 
 @[expose] public section
 

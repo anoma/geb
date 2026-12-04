@@ -8,7 +8,8 @@ module
 public import Geb.Prototypes.Typechecker
 public import Mathlib.CategoryTheory.EpiMono
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # Subobject classification by admissible image tests
 
@@ -65,7 +66,6 @@ value elsewhere. This observation is separate from the obstruction to exponentia
 
 decision problem, subobject classifier, image, inverse, pullback
 -/
-set_option doc.verso true
 
 @[expose] public section
 

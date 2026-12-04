@@ -10,7 +10,8 @@ public import Geb.Prototypes.Computability.SizeBounded.Logspace.WTree.Events
 public import Geb.Prototypes.Computability.SizeBounded.Logspace.WTree.Positions
 public import Geb.Prototypes.Computability.BitTree.Elias.ScannerCorrect
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # The scan over the children of one node
 
@@ -54,8 +55,6 @@ scan is done.
 
 W-type, binary tree, bitstring, streaming recognizer, monotone counter
 -/
-
-set_option doc.verso true
 
 namespace Geb.SizeBounded.Logspace.WTree
 

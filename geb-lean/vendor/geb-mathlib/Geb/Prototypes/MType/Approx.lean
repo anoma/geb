@@ -9,7 +9,8 @@ module
 public import Geb.Prototypes.MType.Depth
 public import Geb.Mathlib.Data.PFunctor.Presheaf.Arrow
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # Finite observations of an M-type as a presheaf W-family
 
@@ -53,7 +54,6 @@ equality after truncation.
 
 M-type, W-type, presheaf, finite approximation, truncation
 -/
-set_option doc.verso true
 
 @[expose] public section
 

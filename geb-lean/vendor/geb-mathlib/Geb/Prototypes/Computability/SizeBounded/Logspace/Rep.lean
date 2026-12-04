@@ -9,7 +9,8 @@ module
 public import Geb.Prototypes.Computability.SizeBounded.Logspace.Basic
 public import Mathlib.Data.List.DropRight
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # The logarithmic-space representation of values
 
@@ -73,8 +74,6 @@ word part requires successor-freeness.
 
 logspace, end segment, simultaneous recursion on notation, representation
 -/
-
-set_option doc.verso true
 
 namespace Geb.SizeBounded.Logspace
 

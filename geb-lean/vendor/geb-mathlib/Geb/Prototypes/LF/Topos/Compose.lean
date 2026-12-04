@@ -3,6 +3,7 @@ Copyright (c) 2026 Terence Rokop. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Terence Rokop
 -/
+-- Modified from geb-mathlib by scripts/geb-mathlib-backport.patch.
 module
 
 public import Geb.Prototypes.FreeTopos.Internal.SyntaxLaws
@@ -10,7 +11,8 @@ public import Geb.Prototypes.LF.Metatheory.Expansion
 public import Geb.Prototypes.LF.Metatheory.Strengthen
 public import Geb.Prototypes.LF.Topos.Adequacy
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # The compositionality of the decoding of the internal language
 
@@ -41,8 +43,6 @@ terms ranging over terms alone (\[HarperLicata2007\], Section 2.4, for subordina
 
 logical framework, LF, adequacy, compositionality, substitution, subordination
 -/
-
-set_option doc.verso true
 
 @[expose] public section
 

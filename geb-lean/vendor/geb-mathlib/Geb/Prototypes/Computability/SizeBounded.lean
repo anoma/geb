@@ -15,7 +15,8 @@ public import Geb.Prototypes.Computability.SizeBounded.Machine
 public import Geb.Prototypes.Computability.SizeBounded.Polynomial
 public import Geb.Prototypes.Computability.SizeBounded.Sharing
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # The non-size-increasing function algebra
 
@@ -28,5 +29,3 @@ machine calculus compiling its expressions into Cslib multi-tape machines,
 and the successor-free subalgebra of \[Kristiansen2005\] characterizing
 logarithmic space.
 -/
-
-set_option doc.verso true

@@ -8,7 +8,8 @@ module
 
 public import Geb.Prototypes.FreeTopos.Internal.Inversion
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # The parameters of folds
 
@@ -40,8 +41,6 @@ terminal object, which mentions no variable ({lit}`occurs_star`).
 
 internal language, fold, parameter, free variable
 -/
-
-set_option doc.verso true
 
 @[expose] public section
 

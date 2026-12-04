@@ -9,7 +9,8 @@ public import Geb.Prototypes.FreeTopos.Coproducts
 public import Geb.Prototypes.FreeTopos.Internal.Params
 public import Geb.Prototypes.FreeTopos.RoseRecursion
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # The semantics of the compilation
 
@@ -44,8 +45,6 @@ the naturality of currying ({name}`Geb.FreeTopos.curry_comp`).
 
 internal language, categorical semantics, compositionality
 -/
-
-set_option doc.verso true
 
 @[expose] public section
 

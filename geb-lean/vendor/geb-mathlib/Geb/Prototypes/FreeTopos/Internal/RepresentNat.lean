@@ -8,7 +8,8 @@ module
 public import Geb.Prototypes.FreeTopos.Internal.Represent
 public import Geb.Prototypes.FreeTopos.RepresentNat
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # The natural numbers of the internal language represent Lean's
 
@@ -28,8 +29,6 @@ numbers at the functions they represent.
 
 internal language, logical relation, representation, natural numbers object
 -/
-
-set_option doc.verso true
 
 @[expose] public section
 

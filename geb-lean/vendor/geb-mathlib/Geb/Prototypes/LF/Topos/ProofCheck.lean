@@ -11,7 +11,8 @@ public import Geb.Prototypes.FreeTopos.Internal.SyntaxLaws
 public import Geb.Prototypes.LF.Topos.Compose
 public import Geb.Prototypes.LF.Topos.Proofs
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # The checking of the derivations decoded from proofs
 
@@ -37,8 +38,6 @@ derivations the decoding builds, the rewriting or the proof they perform.
 
 internal language, derivation, proof checker, rewriting
 -/
-
-set_option doc.verso true
 
 @[expose] public section
 

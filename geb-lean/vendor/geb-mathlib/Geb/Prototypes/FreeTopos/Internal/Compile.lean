@@ -9,7 +9,8 @@ module
 public import Geb.Prototypes.FreeTopos.Check
 public import Geb.Prototypes.FreeTopos.Internal.Syntax
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # The compilation of the internal language to the combinators
 
@@ -91,8 +92,6 @@ signature's.
 internal language, typed lambda calculus, cartesian closed category, categorical combinators,
 compilation, definition
 -/
-
-set_option doc.verso true
 
 @[expose] public section
 

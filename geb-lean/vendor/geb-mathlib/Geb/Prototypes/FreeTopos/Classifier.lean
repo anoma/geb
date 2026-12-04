@@ -7,7 +7,8 @@ module
 
 public import Geb.Prototypes.FreeTopos.RoseRecursion
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # The subobject classifier of a model of the theory
 
@@ -76,8 +77,6 @@ partial operation defined where its body is, the arrow is an operation of the th
 elementary topos, subobject classifier, equalizer, induction, unique choice, model,
 partial Horn logic
 -/
-
-set_option doc.verso true
 
 @[expose] public section
 

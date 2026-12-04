@@ -7,7 +7,8 @@ module
 
 public import Geb.Mathlib.Data.PFunctor.Slice.W
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # Fixed points of slice endofunctors
 
@@ -34,7 +35,6 @@ point and serves both.
 
 fixed point, slice category, polynomial functor, W-type
 -/
-set_option doc.verso true
 
 @[expose] public section
 

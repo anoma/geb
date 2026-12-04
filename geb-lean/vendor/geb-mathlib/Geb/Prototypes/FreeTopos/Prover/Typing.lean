@@ -10,7 +10,8 @@ public import Geb.Prototypes.PartialHorn.Definitional
 public import Geb.Prototypes.PartialHorn.Share
 public import Geb.Prototypes.FreeTopos.Infer
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # Typing terms of the theory of an elementary topos, with certificates
 
@@ -52,8 +53,6 @@ of the terms typed so far.
 
 elementary topos, partial Horn logic, proof certificate, type inference
 -/
-
-set_option doc.verso true
 
 @[expose] public section
 

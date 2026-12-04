@@ -8,7 +8,8 @@ module
 
 public import Geb.Prototypes.LF.Topos.ProofSound
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # The signature of a development
 
@@ -44,8 +45,6 @@ signature of every development whose primitive arrows include those the indices 
 
 logical framework, LF, signature, development, theorem, definition, quotient, internal language
 -/
-
-set_option doc.verso true
 
 @[expose] public section
 

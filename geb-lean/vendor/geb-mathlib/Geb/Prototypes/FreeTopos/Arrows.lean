@@ -7,7 +7,8 @@ module
 
 public import Geb.Prototypes.FreeTopos.Infer
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # The arrows of a model of the theory
 
@@ -38,8 +39,6 @@ subterms' values.
 
 elementary topos, cartesian closed category, model, partial Horn logic
 -/
-
-set_option doc.verso true
 
 @[expose] public section
 

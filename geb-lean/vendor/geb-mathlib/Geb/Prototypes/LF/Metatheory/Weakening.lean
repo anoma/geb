@@ -9,7 +9,8 @@ module
 public import Geb.Prototypes.LF.Metatheory.HSubstRename
 public import Geb.Prototypes.LF.Typing
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # Weakening
 
@@ -46,8 +47,6 @@ expression ({lit}`judge_rename`).
 
 logical framework, LF, weakening, exchange, renaming
 -/
-
-set_option doc.verso true
 
 @[expose] public section
 

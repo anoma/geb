@@ -8,7 +8,8 @@ module
 
 public import Geb.Prototypes.FreeTopos.Internal.Substitution
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # The types of terms
 
@@ -40,8 +41,6 @@ lists and rose trees). The type computed so is the compilation's
 
 internal language, typed lambda calculus, type inference
 -/
-
-set_option doc.verso true
 
 @[expose] public section
 

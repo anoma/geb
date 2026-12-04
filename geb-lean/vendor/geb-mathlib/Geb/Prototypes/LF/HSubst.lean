@@ -7,7 +7,8 @@ module
 
 public import Geb.Prototypes.LF.Syntax
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # Hereditary substitution
 
@@ -46,8 +47,6 @@ binder {lit}`N` is weakened and {lit}`j` raised by one.
 
 logical framework, LF, hereditary substitution, canonical forms
 -/
-
-set_option doc.verso true
 
 @[expose] public section
 

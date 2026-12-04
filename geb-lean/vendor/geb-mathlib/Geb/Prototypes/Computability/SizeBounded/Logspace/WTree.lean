@@ -27,7 +27,8 @@ public import Geb.Prototypes.Computability.SizeBounded.Logspace.WTree.SigLabel
 public import Geb.Prototypes.Computability.SizeBounded.Logspace.WTree.SigEdge
 public import Geb.Prototypes.Computability.SizeBounded.Logspace.WTree.SigCheck
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # Recognizing the W-trees of a coded signature
 
@@ -47,5 +48,3 @@ each a lockstep fold over the bits of numerals; and the algebra's own
 signature coded, its label and edge checks as expressions, and the
 recognizer of the algebra's expressions they yield.
 -/
-
-set_option doc.verso true

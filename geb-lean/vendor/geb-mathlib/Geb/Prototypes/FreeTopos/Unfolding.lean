@@ -9,7 +9,8 @@ module
 public import Geb.Prototypes.FreeTopos.Arrows
 public import Geb.Prototypes.PartialHorn.Definitional
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # The unfolding of definitions in a term
 
@@ -36,8 +37,6 @@ latter, the unfolding of one definition commutes with a substitution in a well-s
 
 definitional extension, unfolding, substitution, partial Horn logic
 -/
-
-set_option doc.verso true
 
 @[expose] public section
 

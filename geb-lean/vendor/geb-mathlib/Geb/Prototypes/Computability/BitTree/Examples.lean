@@ -7,7 +7,8 @@ module
 
 public import Geb.Prototypes.Computability.BitTree.Encoding -- shake: keep
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # Boundary cases of the binary-tree encoding
 
@@ -24,8 +25,6 @@ terminators, incomplete input and trailing input.
 
 binary tree, encoding, recognizer, boundary cases
 -/
-
-set_option doc.verso true
 
 public section
 

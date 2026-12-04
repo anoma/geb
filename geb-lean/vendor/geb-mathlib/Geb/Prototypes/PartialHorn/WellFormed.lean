@@ -7,7 +7,8 @@ module
 
 public import Geb.Prototypes.PartialHorn.Definitional
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # The decision of a list of definitions' well-formedness
 
@@ -33,8 +34,6 @@ internal language compiles to, by evaluation.
 
 definition, definitional extension, partial Horn logic, decision
 -/
-
-set_option doc.verso true
 
 @[expose] public section
 

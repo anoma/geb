@@ -7,7 +7,8 @@ module
 
 public import Mathlib.Data.W.Basic
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # Rose trees as W-types
 
@@ -43,8 +44,6 @@ is a type with a computable isomorphism to {lit}`RoseTree`.
 
 rose tree, W-type
 -/
-
-set_option doc.verso true
 
 @[expose] public section
 

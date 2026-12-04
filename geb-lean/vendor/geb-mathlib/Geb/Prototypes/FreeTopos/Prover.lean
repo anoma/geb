@@ -11,7 +11,8 @@ public import Geb.Prototypes.FreeTopos.Prover.Rewrite
 public import Geb.Prototypes.FreeTopos.Prover.Tactic
 public import Geb.Prototypes.FreeTopos.Prover.Typing
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # A prover for the theory of an elementary topos
 
@@ -20,5 +21,3 @@ The metalogic's prover, prototyped in Lean: it computes certificates that the ch
 equations of a development, and the tactics a proof is written in. The prover is not trusted:
 a development it produces is valid in every model when it checks.
 -/
-
-set_option doc.verso true

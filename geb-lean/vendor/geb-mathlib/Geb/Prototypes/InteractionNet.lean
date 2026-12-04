@@ -3,6 +3,7 @@ Copyright (c) 2026 Terence Rokop. All rights reserved.
 Released under Apache 2.0 license as described in the file LICENSE.
 Authors: Terence Rokop
 -/
+-- Modified from geb-mathlib by scripts/geb-mathlib-backport.patch.
 module -- shake: keep-all
 
 public import Geb.Prototypes.InteractionNet.ActivePair
@@ -59,7 +60,8 @@ public import Geb.Prototypes.InteractionNet.WiringSplice
 public import Geb.Prototypes.InteractionNet.WiringSubdivision
 public import Geb.Prototypes.InteractionNet.WiringSwap
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # First-order interaction nets for the bootstrap kernel
 
@@ -87,12 +89,12 @@ the same result. Loaded globals satisfy the corresponding execution theorem.
 * {lit}`Kernel.run_of_infer` — the executable runner computes the kernel denotation.
 * {lit}`Kernel.result_eq_of_infer` — a successful run cannot return a different tree.
 * {lit}`Kernel.run_of_load` — execution adequacy for loaded globals.
-* {name}`Geb.InteractionNet.Kernel.graph_normalizes_of_infer` — accepted applications normalize.
-* {name}`Geb.InteractionNet.Kernel.graph_terminates_of_infer` — every graph schedule terminates.
-* {name}`Geb.InteractionNet.Kernel.graph_result_eq_of_infer` — normal graphs give the denotation.
-* {name}`Geb.InteractionNet.Kernel.graphRun_of_infer` — the array runtime computes that denotation.
-* {name}`Geb.InteractionNet.Kernel.graphRun_result_eq_of_infer` — successful bounds agree with it.
-* {name}`Geb.InteractionNet.Kernel.graphRun_of_load` — graph execution adequacy for loaded globals.
+* {lit}`Geb.InteractionNet.Kernel.graph_normalizes_of_infer` — accepted applications normalize.
+* {lit}`Geb.InteractionNet.Kernel.graph_terminates_of_infer` — every graph schedule terminates.
+* {lit}`Geb.InteractionNet.Kernel.graph_result_eq_of_infer` — normal graphs give the denotation.
+* {lit}`Geb.InteractionNet.Kernel.graphRun_of_infer` — the array runtime computes that denotation.
+* {lit}`Geb.InteractionNet.Kernel.graphRun_result_eq_of_infer` — successful bounds agree with it.
+* {lit}`Geb.InteractionNet.Kernel.graphRun_of_load` — graph execution adequacy for loaded globals.
 
 The finite-net, confluence and graph-runtime milestones are complete.
 The finite-net foundation has explicit cells and ordered ports, boundary-preserving

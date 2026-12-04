@@ -8,7 +8,8 @@ module
 
 public import Geb.Prototypes.Computability.SizeBounded.Logspace.WTree.NumScanExpr
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # A lockstep fold over the bits of two numerals
 
@@ -71,8 +72,6 @@ value how long it is, so it costs two runs per position.
 
 logspace, simultaneous recursion on notation, binary numeral, lockstep
 -/
-
-set_option doc.verso true
 
 namespace Geb.SizeBounded.Logspace.WTree.BitFold
 

@@ -13,7 +13,8 @@ public import Geb.Prototypes.LF.Metatheory.Substitution
 public import Geb.Prototypes.LF.Topos.Signature
 import Mathlib.Tactic.NormNum
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # The adequacy of the representation of the internal language
 
@@ -92,8 +93,6 @@ extended by the value, so that both may mention the variables around the fold.
 
 logical framework, LF, adequacy, Mitchell–Bénabou language, definition, primitive arrow
 -/
-
-set_option doc.verso true
 
 @[expose] public section
 

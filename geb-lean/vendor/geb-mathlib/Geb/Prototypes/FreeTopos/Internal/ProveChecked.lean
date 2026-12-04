@@ -8,7 +8,8 @@ module
 public import Geb.Prototypes.FreeTopos.Internal.Prove
 public import Geb.Prototypes.FreeTopos.Internal.Soundness
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # The prover's reductions check
 
@@ -45,8 +46,6 @@ prover computes.
 
 internal language, prover, normalization, derivation, checker
 -/
-
-set_option doc.verso true
 
 @[expose] public section
 

@@ -9,7 +9,8 @@ module
 public import Mathlib.Data.PFunctor.Univariate.Basic
 public import Mathlib.Logic.Equiv.Defs
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # Depths as a W-type
 
@@ -50,7 +51,6 @@ by {name}`Nat`.
 
 W-type, natural numbers, dependent elimination, depth
 -/
-set_option doc.verso true
 
 @[expose] public section
 

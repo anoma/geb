@@ -8,7 +8,8 @@ module
 
 public import Geb.Prototypes.LF.Metatheory.Weakening
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # Renaming on the variables an expression mentions
 
@@ -41,8 +42,6 @@ in declarations their type does not depend on by subordination.
 
 logical framework, LF, renaming, strengthening
 -/
-
-set_option doc.verso true
 
 @[expose] public section
 

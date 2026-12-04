@@ -8,7 +8,8 @@ module
 public import Geb.Prototypes.FreeTopos.Internal.Represent
 public import Geb.Prototypes.FreeTopos.RepresentEq
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # An equation of the internal language represents an equality
 
@@ -28,8 +29,6 @@ and from the representations of the other constructions of the language
 
 internal language, logical relation, representation, equality
 -/
-
-set_option doc.verso true
 
 @[expose] public section
 

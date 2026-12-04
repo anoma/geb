@@ -9,7 +9,8 @@ module
 public import Geb.Prototypes.FreeTopos.Internal.Semantics
 public import Geb.Prototypes.FreeTopos.Internal.SyntaxLaws
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # Substitution and the compilation
 
@@ -37,8 +38,6 @@ objects for a term's object variables substitutes them in its arrow and type
 
 internal language, substitution, renaming, categorical semantics
 -/
-
-set_option doc.verso true
 
 @[expose] public section
 

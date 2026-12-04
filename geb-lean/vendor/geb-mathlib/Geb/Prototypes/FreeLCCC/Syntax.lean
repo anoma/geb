@@ -8,7 +8,8 @@ module
 public import Geb.Prototypes.FreeLCCC.Theory
 public import Geb.Prototypes.PartialHorn.Initial
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # Terms modulo the categorical equations
 
@@ -32,8 +33,6 @@ principle or equality decision procedure is assumed.
 
 syntactic category, partial Horn logic, term model, locally cartesian closed category
 -/
-
-set_option doc.verso true
 
 @[expose] public section
 

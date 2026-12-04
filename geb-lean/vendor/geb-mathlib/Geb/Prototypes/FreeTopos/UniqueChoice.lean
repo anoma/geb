@@ -8,7 +8,8 @@ module
 
 public import Mathlib.Logic.ExistsUnique
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # Unique choice
 
@@ -39,8 +40,6 @@ proposition, it is a hypothesis of the theorems that need it, which hold without
 
 unique choice, functional relation, description, topos
 -/
-
-set_option doc.verso true
 
 @[expose] public section
 

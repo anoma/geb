@@ -7,7 +7,8 @@ module
 
 public import Geb.Prototypes.FreeTopos.Represent
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # The representation of the natural numbers
 
@@ -33,8 +34,6 @@ natural numbers at them.
 
 functional relation, logical relation, representation, natural numbers object
 -/
-
-set_option doc.verso true
 
 @[expose] public section
 

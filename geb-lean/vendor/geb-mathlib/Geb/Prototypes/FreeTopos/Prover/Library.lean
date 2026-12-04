@@ -7,7 +7,8 @@ module
 
 public import Geb.Prototypes.FreeTopos.Prover.Tactic
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # The prover's library of rewriting rules
 
@@ -36,8 +37,6 @@ apply at an identity, so that the identity of the terminal object stays one.
 
 elementary topos, rewriting, proof certificate
 -/
-
-set_option doc.verso true
 
 @[expose] public section
 

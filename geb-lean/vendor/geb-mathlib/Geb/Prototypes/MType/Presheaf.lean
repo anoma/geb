@@ -9,7 +9,8 @@ module
 public import Geb.Prototypes.MType.Slice
 public import Geb.Mathlib.Data.PFunctor.Presheaf.Carrier
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # M-types of presheaf polynomial functors
 
@@ -68,7 +69,6 @@ in that universe.
 M-type, terminal coalgebra, polynomial functor, presheaf, parametric right
 adjoint, naturality, coinduction
 -/
-set_option doc.verso true
 
 @[expose] public section
 

@@ -7,7 +7,8 @@ module
 
 public import Geb.Prototypes.FreeTopos.Arrows
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # The folds of a model of the theory
 
@@ -48,8 +49,6 @@ fold into the exponential of the parameters, evaluated at the parameter
 
 elementary topos, natural numbers object, list object, parametrised recursion
 -/
-
-set_option doc.verso true
 
 @[expose] public section
 

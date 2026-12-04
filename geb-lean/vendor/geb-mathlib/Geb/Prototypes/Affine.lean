@@ -7,7 +7,8 @@ module
 
 public import Geb.Prototypes.Affine.Decoration
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # Elementary affine logic for the bootstrap's programs
 

@@ -9,7 +9,8 @@ module
 public import Geb.Prototypes.InteractionNet.PortSystem
 public import Geb.Prototypes.InteractionNet.ContractionCommute
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # The active-pair diamond
 
@@ -34,8 +35,6 @@ isomorphic by the graph commutation theorem.
 
 interaction net, active pair, residual, diamond, confluence
 -/
-
-set_option doc.verso true
 
 @[expose] public section
 

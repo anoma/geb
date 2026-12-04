@@ -7,7 +7,8 @@ module
 
 public import Geb.Prototypes.Computability.SizeBounded.Machine.Compile.Bound
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # Compiling the algebra
 
@@ -20,5 +21,3 @@ recursion body, the simultaneous recursion the loop computes, the valuation
 entering the loop, the recursion case, and the theorem that every expression's
 compilation meets the contract.
 -/
-
-set_option doc.verso true

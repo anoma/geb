@@ -9,7 +9,8 @@ public import Geb.Mathlib.Data.PFunctor.Presheaf.W
 public import Geb.Prototypes.QuotientPRA.Basic
 
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # Quotient presheaf polynomial functors and their quotient W-types
 
@@ -93,8 +94,6 @@ taken by the quotient instead.
 quotient inductive-inductive type, quotient, W-type, polynomial functor, presheaf,
 parametric right adjoint, coequalizer
 -/
-
-set_option doc.verso true
 
 @[expose] public section
 

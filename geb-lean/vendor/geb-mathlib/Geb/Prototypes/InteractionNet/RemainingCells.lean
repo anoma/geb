@@ -7,7 +7,8 @@ module
 
 public import Geb.Prototypes.InteractionNet.OpenPair
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # Cell indices after two contractions
 
@@ -26,8 +27,6 @@ preserving each surviving cell's original identity.
 
 interaction net, cell, renaming, contraction, disjointness
 -/
-
-set_option doc.verso true
 
 @[expose] public section
 

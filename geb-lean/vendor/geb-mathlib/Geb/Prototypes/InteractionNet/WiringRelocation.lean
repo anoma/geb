@@ -10,7 +10,8 @@ public import Geb.Prototypes.InteractionNet.WiringSubdivision
 public import Mathlib.Data.List.Induction
 public import Std.Data.DTreeMap.Internal.Operations
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # Relocating endpoints along separate wires
 
@@ -30,8 +31,6 @@ the detached cut pairs remain present until restriction. No closed wire is intro
 
 interaction net, wire, subdivision, endpoint, permutation, gluing
 -/
-
-set_option doc.verso true
 
 @[expose] public section
 

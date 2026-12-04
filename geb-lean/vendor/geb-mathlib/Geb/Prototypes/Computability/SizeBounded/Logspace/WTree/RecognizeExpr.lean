@@ -10,7 +10,8 @@ public import Geb.Prototypes.Computability.SizeBounded.Logspace.WTree.NodeExpr
 public import Geb.Prototypes.Computability.SizeBounded.Logspace.WTree.ChildExpr
 public import Geb.Prototypes.Computability.SizeBounded.Logspace.WTree.Recognize
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # The recognizer of the W-trees of a coded signature as a successor-free expression
 
@@ -54,8 +55,6 @@ subalgebra's soundness theorem compiles to a logarithmic-space machine.
 
 logspace, simultaneous recursion on notation, W-type, recognizer
 -/
-
-set_option doc.verso true
 
 namespace Geb.SizeBounded.Logspace.WTree
 

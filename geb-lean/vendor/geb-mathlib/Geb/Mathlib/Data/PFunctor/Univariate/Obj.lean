@@ -8,7 +8,8 @@ module
 
 public import Mathlib.Data.PFunctor.Univariate.Basic
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # Nodes of a polynomial functor
 
@@ -36,7 +37,6 @@ equal to the node's shape, the direction transported along the proof.
 
 polynomial functor, PFunctor, node, transport
 -/
-set_option doc.verso true
 
 @[expose] public section
 

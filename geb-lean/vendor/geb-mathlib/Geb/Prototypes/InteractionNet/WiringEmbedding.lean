@@ -7,7 +7,8 @@ module
 
 public import Geb.Prototypes.InteractionNet.WiringGlue
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # Matching embeddings and local graph operations
 
@@ -29,8 +30,6 @@ contractions to be compared in one common graph containing both fresh replacemen
 
 interaction net, graph embedding, matching, gluing, locality
 -/
-
-set_option doc.verso true
 
 @[expose] public section
 

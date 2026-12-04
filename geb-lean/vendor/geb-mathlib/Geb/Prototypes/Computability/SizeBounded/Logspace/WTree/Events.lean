@@ -7,13 +7,13 @@ Authors: Terence Rokop
 module
 
 public import Geb.Prototypes.Computability.BitTree.Elias.ScannerHeader
-public import Mathlib.Data.Finset.Attr
 public import Mathlib.Tactic.SetLike
 public import Mathlib.Tactic.Finiteness.Attr
 public import Mathlib.Tactic.Attr.Core
 public import Aesop
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # The events of the Elias-length tree scanner
 
@@ -52,8 +52,6 @@ the header, of a payload the completion of the leaf.
 
 Elias delta code, streaming recognizer, event, product automaton
 -/
-
-set_option doc.verso true
 
 namespace Geb.SizeBounded.Logspace.WTree
 

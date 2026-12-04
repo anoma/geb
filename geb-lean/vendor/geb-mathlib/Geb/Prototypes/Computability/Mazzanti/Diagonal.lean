@@ -8,7 +8,8 @@ module
 
 public import Geb.Prototypes.Computability.Mazzanti.Derived
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # No internal universal evaluator
 
@@ -32,8 +33,6 @@ excludes an internal total evaluator satisfying the unrestricted specification.
 
 function algebra, diagonalization, universal evaluator
 -/
-
-set_option doc.verso true
 
 public section
 

@@ -7,7 +7,8 @@ module
 
 public import Geb.Prototypes.Computability.SizeBounded.Basic
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # The step bound of a compiled program
 
@@ -37,8 +38,6 @@ bits' step bounds, iterated over the length bound.
 
 Turing machine, step bound, recursion on notation, size-bounded
 -/
-
-set_option doc.verso true
 
 namespace Geb.SizeBounded.Machine
 

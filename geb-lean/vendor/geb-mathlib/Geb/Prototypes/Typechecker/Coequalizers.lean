@@ -9,7 +9,8 @@ public import Geb.Prototypes.Typechecker.Equalizers
 public import Mathlib.Logic.Relation
 
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # Coequalizers from admissible class normalizers
 
@@ -88,7 +89,6 @@ cannot remove this obstruction in the present category.
 
 decision problem, coequalizer, equivalence closure, normal form, quotient
 -/
-set_option doc.verso true
 
 @[expose] public section
 

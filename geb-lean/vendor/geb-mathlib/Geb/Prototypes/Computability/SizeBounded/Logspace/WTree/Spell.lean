@@ -10,7 +10,8 @@ public import Geb.Mathlib.Data.PFunctor.Slice.W
 public import Geb.Mathlib.Data.PFunctor.Univariate.Finitary
 public import Geb.Prototypes.Computability.BitTree.Elias.Tree
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # W-trees of a coded signature as binary trees of labels
 
@@ -65,8 +66,6 @@ a recognizer of the encodings checks label by label and edge by edge.
 
 W-type, slice polynomial functor, binary tree, bitstring, encoding
 -/
-
-set_option doc.verso true
 
 namespace Geb.SizeBounded.Logspace.WTree
 

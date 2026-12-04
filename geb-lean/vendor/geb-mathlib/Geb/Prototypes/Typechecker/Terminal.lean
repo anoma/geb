@@ -7,7 +7,8 @@ module
 
 public import Geb.Prototypes.Typechecker
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # Terminal decision problems
 
@@ -50,7 +51,6 @@ type, retaining both the chosen morphism and its uniqueness proof.
 
 decision problem, typechecker, terminal object, quotient, singleton
 -/
-set_option doc.verso true
 
 @[expose] public section
 

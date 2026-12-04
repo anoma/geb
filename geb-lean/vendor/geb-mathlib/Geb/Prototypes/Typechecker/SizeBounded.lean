@@ -9,7 +9,8 @@ public import Geb.Prototypes.Computability.BitTree.Elias.RepresentationLowerBoun
 public import Geb.Prototypes.Computability.SizeBounded.Basic
 public import Geb.Prototypes.Typechecker.Coproducts
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # The size bound obstructs products and coproducts
 
@@ -37,7 +38,6 @@ completeness for decision problems.
 
 decision problem, binary product, binary coproduct, non-size-increasing, logspace
 -/
-set_option doc.verso true
 
 @[expose] public section
 

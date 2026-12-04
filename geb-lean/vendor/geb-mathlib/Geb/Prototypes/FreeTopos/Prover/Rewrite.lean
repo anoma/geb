@@ -7,7 +7,8 @@ module
 
 public import Geb.Prototypes.FreeTopos.Prover.Typing
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # Rewriting terms of the theory of an elementary topos, with certificates
 
@@ -38,8 +39,6 @@ of its equation, as a lemma, so that a term is normalized once in a scope.
 
 elementary topos, rewriting, proof certificate, normalization
 -/
-
-set_option doc.verso true
 
 @[expose] public section
 

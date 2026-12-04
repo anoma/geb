@@ -7,7 +7,8 @@ module
 
 public import Geb.Prototypes.FreeTopos.Internal.Derivation
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # A prover for the internal language
 
@@ -67,8 +68,6 @@ once, without the renaming being built.
 
 internal language, prover, normalization, reduction
 -/
-
-set_option doc.verso true
 
 @[expose] public section
 

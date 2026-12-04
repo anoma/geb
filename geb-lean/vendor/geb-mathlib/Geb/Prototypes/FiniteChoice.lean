@@ -8,7 +8,8 @@ module
 public import Mathlib.Data.FinEnum
 public import Aesop
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # Finite choice and congruence in finitely many arguments
 
@@ -45,8 +46,6 @@ given directly.
 
 finite choice, enumeration, equivalence relation, congruence
 -/
-
-set_option doc.verso true
 
 @[expose] public section
 

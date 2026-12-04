@@ -9,7 +9,8 @@ public import Geb.Prototypes.FreeTopos.Model
 public import Mathlib.CategoryTheory.Category.Basic
 public import Mathlib.Tactic.CategoryTheory.Reassoc
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # The category of a model of the theory of an elementary topos
 
@@ -43,8 +44,6 @@ functor {lit}`x ↦ nat × list x`.
 
 elementary topos, model, category
 -/
-
-set_option doc.verso true
 
 @[expose] public section
 

@@ -13,7 +13,8 @@ public import Geb.Prototypes.Computability.SizeBounded.Logspace.SuffixCounter
 public import Geb.Prototypes.Computability.SizeBounded.Logspace.EliasTree
 public import Geb.Prototypes.Computability.SizeBounded.Logspace.WTree
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # The logspace subalgebra
 
@@ -28,5 +29,3 @@ recognizer of the Elias-length tree encoding written with them, and the
 recognizer of the W-trees of a coded signature, specified as a composition of
 streaming scans.
 -/
-
-set_option doc.verso true

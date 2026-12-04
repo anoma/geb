@@ -8,7 +8,8 @@ module
 
 public import Geb.Prototypes.FreeTopos.Internal.Substitution
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # The substitution of objects by a function
 
@@ -39,8 +40,6 @@ their scope and in a term that compiles with them.
 
 internal language, object variable, substitution, composition
 -/
-
-set_option doc.verso true
 
 @[expose] public section
 

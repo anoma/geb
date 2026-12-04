@@ -7,7 +7,8 @@ module
 
 public import Geb.Prototypes.PartialHorn.Basic
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # Certificates over a store of shared terms
 
@@ -46,8 +47,6 @@ every model of the theory ({lit}`checkShared_sound`).
 
 partial Horn logic, proof certificate, hash consing, sharing, soundness
 -/
-
-set_option doc.verso true
 
 @[expose] public section
 

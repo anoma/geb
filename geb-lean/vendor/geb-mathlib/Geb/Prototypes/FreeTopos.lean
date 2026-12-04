@@ -33,7 +33,8 @@ public import Geb.Prototypes.FreeTopos.Unfolding
 public import Geb.Prototypes.FreeTopos.UniqueChoice
 public import Geb.Prototypes.FreeTopos.UniqueChoiceClassical
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # The free elementary topos with data objects
 
@@ -51,5 +52,3 @@ between representations of its values; the translation of the kernel's programs 
 internal language; the evaluation of the arithmetic of the translation's library at numerals; and
 the tactics composed from the internal language's prover.
 -/
-
-set_option doc.verso true

@@ -8,7 +8,8 @@ module
 public import Geb.Prototypes.FreeTopos.Internal.Represent
 public import Geb.Prototypes.FreeTopos.Internal.Square
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # A representation over constants is one over constants that extend them
 
@@ -43,8 +44,6 @@ there.
 
 internal language, logical relation, representation, definitional extension
 -/
-
-set_option doc.verso true
 
 @[expose] public section
 

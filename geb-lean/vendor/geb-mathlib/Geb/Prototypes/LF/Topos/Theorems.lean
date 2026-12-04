@@ -7,7 +7,8 @@ module
 
 public import Geb.Prototypes.LF.Topos.Complete
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # Theorems as constants of an extension of the signature
 
@@ -64,8 +65,6 @@ indices' table names at their positions ({lit}`ExtDecl`).
 logical framework, LF, signature, theorem, lemma, definition, unfolding, quotient, induction,
 internal language
 -/
-
-set_option doc.verso true
 
 @[expose] public section
 

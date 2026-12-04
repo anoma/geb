@@ -11,7 +11,8 @@ public import Geb.Prototypes.QuotientPRA.Basic
 public import Geb.Prototypes.FiniteChoice
 
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # Reflexivity and congruence from congruence witnesses
 
@@ -60,8 +61,6 @@ classes ({lit}`unit_mk_congr`).
 
 quotient inductive-inductive type, congruence, reflexivity, W-type, free arity
 -/
-
-set_option doc.verso true
 
 @[expose] public section
 

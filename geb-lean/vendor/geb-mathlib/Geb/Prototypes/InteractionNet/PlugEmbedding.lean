@@ -8,7 +8,8 @@ module
 public import Geb.Prototypes.InteractionNet.PortNetPlug
 public import Geb.Prototypes.InteractionNet.WiringEmbedding
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # Boundary insertion in an ambient matching
 
@@ -26,8 +27,6 @@ retaining their closed-wire counts.
 
 interaction net, boundary, insertion, graph, embedding, closed wire
 -/
-
-set_option doc.verso true
 
 @[expose] public section
 

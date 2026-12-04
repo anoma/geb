@@ -12,7 +12,8 @@ public import Geb.Prototypes.LF.Syntax
 public import Geb.Prototypes.LF.Topos
 public import Geb.Prototypes.LF.Typing
 
-set_option doc.verso true in
+set_option doc.verso true
+
 /-!
 # The logical framework LF
 
@@ -27,5 +28,3 @@ the rules are the input format of the type inhabitation solver of \[NormanAvigad
 fragment of the internal language of the free topos with a natural numbers object is represented
 in it.
 -/
-
-set_option doc.verso true
