@@ -214,13 +214,13 @@ def get {k : ℕ} {args : List M.Val} {s : ℕ} (h : ∃ a, M.op k args = Part.s
 /-- An operation defined at its arguments returns the value {lit}`get` reads. -/
 theorem op_eq_get {k : ℕ} {args : List M.Val} {s : ℕ}
     (h : ∃ a, M.op k args = Part.some ⟨s, a⟩) : M.op k args = Part.some ⟨s, M.get h⟩ := by
-  obtain ⟨a, ha⟩ := h
   simp only [get]
   generalize_proofs hs he
-  revert hs he
-  rw [ha]
-  intro hs he
-  rfl
+  have hv : ∀ (x : M.Val) (hx : x.1 = s), (⟨s, hx ▸ x.2⟩ : M.Val) = x := by
+    rintro ⟨t, x⟩ rfl
+    rfl
+  rw [hv _ he]
+  exact Part.eq_some_iff.mpr (Part.get_mem hs)
 
 /-- A value an operation returns has the operation's result sort. -/
 theorem exists_op_eq {k : ℕ} {args : List M.Val} {w : M.Val} {s : ℕ}

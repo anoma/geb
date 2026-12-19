@@ -136,7 +136,7 @@ def step (rules : List Rule) : Expr → Expr × Bool := RoseTree.elim (stepStep 
 
 /-- The normal form of an expression reached in at most {lit}`fuel` parallel steps. -/
 def normalize (rules : List Rule) (fuel : ℕ) (e : Expr) : Option Expr :=
-  let r := Nat.repeat (fun p ↦ if p.2 then step rules p.1 else p) fuel (e, true)
+  let r := Nat.iterate (fun p ↦ if p.2 then step rules p.1 else p) fuel (e, true)
   if r.2 then none else some r.1
 
 /-- The equality of types modulo rules: equal normal forms, each reached within the bound. -/
