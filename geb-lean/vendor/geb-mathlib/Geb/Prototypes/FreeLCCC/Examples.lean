@@ -183,7 +183,7 @@ theorem productAlongZero_defined : Derives [] [] (dfd productAlongZero) := by
   let bangCod := Cert.ax (FreeTopos.categoryAxioms.length + 2) [nat] [natDfd] []
   refine ⟨Cert.ax (finiteAxioms.length + natAxioms.length) [zeroN, bang nat]
     [zeroDfd, Cert.strict 0 bangDom] [Cert.trans bangCod (Cert.symm (natAx 0))], ?_⟩
-  decide
+  decide +kernel
 
 /-- The dependent product along zero, as an arrow in the model's arrow sort. -/
 def productAlongZeroArrow : syntacticModel.Ar :=

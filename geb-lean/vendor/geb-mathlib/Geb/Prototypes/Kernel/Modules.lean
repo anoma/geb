@@ -28,6 +28,22 @@ parameters is declared, it is elaborated once more at opaque arguments, into a f
 {lit}`(%generic …)` that the stage-1 compiler checks and every reader drops
 ({lit}`genericOf`).
 
+A certificate parameter {lit}`(parameter (h P))` assumes a statement {lit}`P` of the
+{lit}`proofs` document, which the elaboration keeps as a datum: an import supplies it by the name
+of a theorem, or of a hypothesis among the importer's own parameters. Each import of a module
+with parameters is recorded as an instance, with the theorem each certificate names and the
+statement it is to prove at the instance ({lit}`instancesOf`), which a proof document's
+theorems about the module are proved at. The
+parameters then cut a subobject out of the context the others form, and an import's arguments
+are a morphism into it, the name the proof that the morphism factors through it. A named
+telescope abbreviates a list of parameters and imports: declared as {lit}`(interface I entries…)`
+under a path from the root, as a module is, and taken as {lit}`(parameter (m I))`, it stands for
+the interface's entries with each name {lit}`x` a parameter among them binds written
+{lit}`m.x` ({lit}`expandTelescopes`). An import supplies it by a list of the entries' arguments,
+or by the name of a named telescope among its own parameters ({lit}`telescopeArgs`). Its
+entries are read in the scope of the module that takes them, and an interface denotes nothing
+of its own: a telescope's object is the iterated dependent pair of its entries.
+
 A definition, a function and a datatype take type parameters of their own, written after the
 name: {lit}`(def (x A …) e)`, {lit}`(defn (f A …) binders R e)` and
 {lit}`(data (D A …) (c F …) …)`. A use supplies a type for each, as the kernel's constants take
@@ -66,7 +82,10 @@ name a declaration. A program without modules or either chain still receives pri
 * {lit}`letChain`, {lit}`condChain` — sequential bindings and guarded clauses as nested forms.
 * {lit}`instName`, {lit}`nameUses` — an instance's name, and a renamed form with its uses of
   declarations with type parameters named.
+* {lit}`expandTelescopes`, {lit}`telescopeArgs` — named telescopes expanded in a header and
+  in an import's arguments.
 * {lit}`expandModules` — the elaboration of a program's modules.
+* {lit}`instancesOf` — the instances of the modules with parameters, with their certificates.
 * {lit}`readProgram`, {lit}`runMain`, {lit}`diagnose` — the reading of a program through the
   elaboration of its modules.
 
@@ -94,7 +113,8 @@ their atoms hold.
 
 ## Tags
 
-module, import, export, parameter, type parameter, instance, qualified name
+module, import, export, parameter, type parameter, instance, qualified name, telescope,
+certificate
 -/
 
 @[expose] public section
@@ -115,8 +135,8 @@ def atom (s : Ident) : SExp := RoseTree.node (some s) []
 /-- A list of S-expressions. -/
 def slist (cs : List SExp) : SExp := RoseTree.node none cs
 
-/-- Whether an S-expression is the atom of a keyword. -/
-def isKw (e : SExp) (k : String) : Bool := e.label.any (String.ofList · == k)
+/-- Whether an S-expression is the atom of a keyword, compared by their characters. -/
+def isKw (e : SExp) (k : String) : Bool := e.label.any fun s ↦ decide (s = k.toList)
 
 /-- The name a visible name denotes in the flat program; a qualified name that is not visible
 becomes the reserved atom {lit}`hole`, which denotes nothing, so that a declaration a module does
@@ -410,14 +430,24 @@ def nameUses (abbrs : Abbrs) : SExp → SExp × List SExp :=
 
 /-! ## Elaboration -/
 
-/-- A module of the registry: one without parameters, by the flat names of its exports, or one
-with parameters, a template elaborated at each import from its parameters, its export list,
-its other forms and the names visible where it is declared. -/
+/-- The shape of a module's header as an import supplies it: for each parameter as written,
+nothing for a parameter supplied by one argument, and for a named telescope the names of its
+interface's parameters, which one argument supplies together. -/
+abbrev Shape : Type := List (Option (List Ident))
+
+/-- A module of the registry: one without parameters, by the flat names of its exports; one
+with parameters, a template elaborated at each import from its parameters with named telescopes
+expanded, the shape of its header, its export list, its other forms and the names visible where
+it is declared; or an interface, a named telescope, by its entries, its own named telescopes
+expanded. -/
 inductive ModDef where
   /-- A module without parameters, by its exports' visible and flat names. -/
   | plain (exports : Visible)
   /-- A module with parameters, elaborated at each import. -/
-  | template (params : List SExp) (exports : List Ident) (forms : List SExp) (scope : Visible)
+  | template (params : List SExp) (shape : Shape) (exports : List Ident) (forms : List SExp)
+      (scope : Visible)
+  /-- An interface, by its entries. -/
+  | iface (entries : List SExp)
 
 /-- A member of a module: a definition, by its name in the flat program, or a module nested in
 it or instantiated in it, by its path. -/
@@ -471,9 +501,11 @@ structure ElabState where
   members : List Member := []
   /-- The modules elaborated, each after the modules nested in it. -/
   mods : List ModNode := []
-  /-- The names declared with type parameters. -/
+  /-- The names declared with type parameters, the latest first, so that a later declaration of
+  a name of the flat program shadows an earlier one. -/
   polys : Polys := []
-  /-- The declarations with type parameters, by their names in the flat program. -/
+  /-- The declarations with type parameters, by their names in the flat program, the latest
+  first. -/
   decls : List (Ident × PolyDecl) := []
   /-- The names of the instances written. -/
   insts : List Ident := []
@@ -485,6 +517,9 @@ structure ElabState where
   that first uses it: what a failure of the instance is reported at. The elaboration reads none
   of it. -/
   users : List (Ident × Ident) := []
+  /-- The instances of modules with parameters written outside a form {lit}`(%generic …)`, in
+  order ({lit}`certificates`). The elaboration reads none of them. -/
+  instances : List SExp := []
 
 /-- The result of an elaboration: a value, or the message of its first failure. -/
 abbrev Elab : Type → Type := Except String
@@ -561,23 +596,35 @@ def emitForm (rec : ElabK) (st : ElabState) (form : SExp) (mem : List Member := 
     | _, _ => st.abbrs
   pure { st with out := st.out ++ [f], members := st.members ++ mem, abbrs }
 
+/-- The name a certificate argument denotes: a hypothesis among the importer's parameters, as
+what it is bound to, and otherwise the name of a theorem, unchanged. -/
+def certName (importer : Visible) (s : Ident) : Ident := (importer.lookup s).getD s
+
 /-- The argument of a parameter bound at an instance: a sort {lit}`(parameter A)` as a type
 abbreviation of the argument, and an operation {lit}`(parameter (f (A …) R))` as a definition
 of the argument applied to fresh variables of the argument types, its result bound at type
 {lit}`R` so that the argument's type is checked; the parameter's types are renamed in the
-template's scope and the argument in the importer's. -/
-def bindParam (rec : ElabK) (inst : Ident) (importer : Visible) (st : ElabState) (p arg : SExp) :
-    Elab ElabState := do
-  let bad := "a parameter is neither a sort nor an operation"
+template's scope and the argument in the importer's. A certificate {lit}`(parameter (h P))`
+emits nothing: its argument is a name, that of a theorem or of a hypothesis among the importer's
+parameters, which {lit}`h` is bound to ({name}`certName`). -/
+def bindParam (rec : ElabK) (inst : Ident) (importer : Visible) (st : ElabState)
+    (p arg : SExp) : Elab ElabState := do
+  let bad := "a parameter is neither a sort, an operation nor a certificate"
   match p.children with
   | [_, sig] =>
     match sig.label, sig.children with
+    | none, [h, P] => do
+      let hs ← need h.label bad
+      if P.label.isSome then throw bad
+      let c ← need arg.label "a certificate is supplied by a name"
+      declare st hs (certName importer c)
     | some s, _ => do
       let fl := qualify inst s
       emitForm rec (← declare st s fl) (slist [atom ['d', 'e', 'f', 't', 'y', 'p', 'e'], atom fl,
         rename importer st.polys arg .type []])
     | none, [x, args, res] => do
       let s ← need x.label bad
+      if args.label.isSome then throw bad
       let fl := qualify inst s
       let vars := (args.children.zipIdx).map fun (_, i) ↦ '%' :: 'm' :: Csexp.decOf i
       let rv := ['%', 'r']
@@ -649,7 +696,8 @@ its body renamed. A declaration with type parameters, {lit}`(kw (x A …) …)`,
 function or a datatype, is recorded with the names visible where it is declared and elaborated
 once at opaque arguments, a sort {lit}`(%sort S)` for each parameter: in a form
 {lit}`(%generic …)` that the stage-1 compiler checks and every reader drops, or, in a block that
-is itself elaborated at opaque arguments, among that block's forms. -/
+is itself elaborated at opaque arguments, among that block's forms. Its constructors take no
+name of another declaration with type parameters. -/
 def elabDecl (rec : ElabK) (pre : Ident) (st : ElabState) (e : SExp) : Elab ElabState := do
   match e.children with
   | kw :: x :: rest => do
@@ -675,11 +723,14 @@ def elabDecl (rec : ElabK) (pre : Ident) (st : ElabState) (e : SExp) : Elab Elab
     match params? with
     | none => emitDecl rec st2 scope kw fl (qualify pre) rest
     | some params => do
+      if ctors.any fun c ↦ qualify pre c.1 != fl && (st2.decls.lookup (qualify pre c.1)).isSome
+      then throw s!"a constructor of {String.ofList fl} takes the name of a declaration with \
+        type parameters"
       let ref : PolyRef := ⟨params.length, fl⟩
       let ctorRefs : Polys := ctors.map fun c ↦ (qualify pre c.1, ref)
       let st3 := { st2 with
-        polys := st2.polys ++ (fl, ref) :: ctorRefs
-        decls := st2.decls ++ [(fl, (⟨params, kw, rest, scope, pre⟩ : PolyDecl))] }
+        polys := (fl, ref) :: ctorRefs ++ st2.polys
+        decls := (fl, (⟨params, kw, rest, scope, pre⟩ : PolyDecl)) :: st2.decls }
       let sorts := (List.range params.length).map fun i ↦ atom ('%' :: 't' :: Csexp.decOf i)
       let sortForms := sorts.map fun a ↦ slist [atom ['%', 's', 'o', 'r', 't'], a]
       let use := RoseTree.node (some fl) sorts
@@ -710,6 +761,64 @@ def importSpec (e : SExp) : Option (Ident × List SExp × Option Ident) :=
 def importAs (as? : Option Ident) (exports : Visible) : Visible :=
   exports.map fun (s, fl) ↦ ((as?.map fun n ↦ n ++ '.' :: s).getD s, fl)
 
+/-- An S-expression with its atoms renamed by a substitution, the others kept. -/
+def substAtoms (σ : List (Ident × Ident)) : SExp → SExp :=
+  RoseTree.elim fun a cs ↦
+    match a, cs with
+    | some s, [] => atom ((σ.lookup s).getD s)
+    | _, _ => RoseTree.node a cs
+
+/-- The name a parameter {lit}`(parameter …)` binds: a sort's, or the first atom of an
+operation, a certificate or a named telescope. -/
+def paramName? (p : SExp) : Option Ident := do
+  let sig ← p.children[1]?
+  match sig.label with
+  | some s => some s
+  | none => (← sig.children.head?).label
+
+/-- Whether a form is headed by a keyword. -/
+def headedBy (k : String) (e : SExp) : Bool := e.children.head?.any (isKw · k)
+
+/-- A module's or an interface's forms with each named telescope {lit}`(parameter (m I))`
+expanded into the entries of the interface {lit}`I`, each name a parameter among them binds
+written {lit}`m.x` throughout them, with the shape of the parameters as written. An interface is
+named by its path from the root, as a module is. -/
+def expandTelescopes (reg : List (Ident × ModDef)) (forms : List SExp) :
+    Elab (List SExp × Shape) :=
+  forms.foldlM (fun (out, shape) e ↦ do
+    let plain := (out ++ [e], shape ++ [none])
+    if !headedBy "parameter" e then return (out ++ [e], shape)
+    match e.children with
+    | [_, sig] =>
+      match sig.label, sig.children with
+      | none, [m, i] =>
+        match m.label, i.label with
+        | some ms, some is =>
+          match reg.lookup is with
+          | some (.iface entries) =>
+            let names := entries.filterMap fun x ↦
+              if headedBy "parameter" x then paramName? x else none
+            let σ := names.map fun x ↦ (x, ms ++ '.' :: x)
+            return (out ++ entries.map (substAtoms σ), shape ++ [some names])
+          | _ => throw s!"the interface {String.ofList is} is not declared"
+        | _, _ => return plain
+      | _, _ => return plain
+    | _ => return plain) ([], [])
+
+/-- An import's arguments with each named telescope's expanded: the argument of a named
+telescope is a list of the arguments of its interface's parameters, or the name of a named
+telescope among the importer's parameters, which supplies its entries {lit}`n.x`. -/
+def telescopeArgs (shape : Shape) (args : List SExp) : Elab (List SExp) :=
+  List.flatten <$> (shape.zip args).mapM fun ((sh, a) : Option (List Ident) × SExp) ↦
+    match sh with
+    | none => pure [a]
+    | some names =>
+      match a.label with
+      | some n => pure (names.map fun x ↦ atom (n ++ '.' :: x))
+      | none =>
+        if a.children.length == names.length then pure a.children
+        else throw "a named telescope is supplied by neither a name nor its entries' arguments"
+
 /-- A template's instance under a path at arguments, elaborated from its importer's state: its
 parameters bound to the arguments and its forms elaborated in the scope of its declaration. -/
 def instantiate (rec : ElabK) (st : ElabState)
@@ -719,12 +828,22 @@ def instantiate (rec : ElabK) (st : ElabState)
     { st with vis := scope, exports := exports, members := [] }
   forms.foldlM (rec inst) st1
 
+/-- The certificates an import supplies: for each certificate parameter {lit}`(parameter (h P))`
+the list of {lit}`h`, the name of the theorem its argument denotes in the importer's scope
+({name}`certName`) and the statement {lit}`P`, read in the template's scope. -/
+def certificates (importer : Visible) (params args : List SExp) : List SExp :=
+  (params.zip args).filterMap fun (p, a) ↦ do
+    let sig ← p.children[1]?
+    match sig.label, sig.children with
+    | none, [h, P] => pure (slist [h, atom (certName importer (← a.label)), P])
+    | _, _ => none
+
 /-- A template's instance at opaque arguments, which the stage-1 compiler checks and every
 compiler then drops: the form {lit}`(%generic …)` over the declarations of fresh arguments, a sort
 {lit}`(%sort S)` for each sort parameter and a constant {lit}`(%postulate P A)` of the parameter's
-type for each operation, the parameter's sorts read as their arguments, followed by the
-instance's forms; with it, the users of the instances written, those of the instance's among
-them. -/
+type for each operation, and none for a certificate, the parameter's sorts read as their
+arguments, followed by the instance's forms; with it, the users of the instances written, those
+of the instance's among them. -/
 def genericOf (rec : ElabK) (st : ElabState)
     (params : List SExp) (exports : List Ident) (forms : List SExp) (scope : Visible)
     (path : Ident) : Elab (SExp × List (Ident × Ident)) := do
@@ -737,16 +856,17 @@ def genericOf (rec : ElabK) (st : ElabState)
   let sortKw := atom ['%', 's', 'o', 'r', 't']
   let postulateKw := atom ['%', 'p', 'o', 's', 't', 'u', 'l', 'a', 't', 'e']
   let arrowKw := atom ['A', 'r', 'r', 'o', 'w']
-  let decls := (params.zip args).map fun (p, a) ↦
+  let decls := (params.zip args).filterMap fun (p, a) ↦
     match p.children[1]? with
     | some sig =>
       match sig.label, sig.children with
-      | some _, _ => slist [sortKw, a]
-      | none, [_, xs, res] => slist [postulateKw, a, xs.children.foldr
+      | some _, _ => some (slist [sortKw, a])
+      | none, [_, xs, res] => some (slist [postulateKw, a, xs.children.foldr
           (fun A r ↦ slist [arrowKw, rename vis st.polys A .type [], r])
-          (rename vis st.polys res .type [])]
-      | none, _ => slist [postulateKw, a]
-    | none => slist [postulateKw, a]
+          (rename vis st.polys res .type [])])
+      | none, [_, _] => none
+      | none, _ => some (slist [postulateKw, a])
+    | none => some (slist [postulateKw, a])
   let st1 ← decls.foldlM (fun acc d ↦ emitForm rec acc d) { st with out := [], generic := true }
   let st2 ← instantiate rec st1 params exports forms scope
     (path ++ '%' :: ['g', 'e', 'n', 'e', 'r', 'i', 'c']) args
@@ -755,7 +875,9 @@ def genericOf (rec : ElabK) (st : ElabState)
 /-- The elaboration of one form of a block, given the elaboration of the forms of the modules
 nested in it and of the templates and the declarations with type parameters it instantiates,
 one level of nesting fewer. A use of a declaration with type parameters, the declaration's name
-over the arguments, is elaborated as its instance ({name}`instanceOf`). -/
+over the arguments, is elaborated as its instance ({name}`instanceOf`). An interface is recorded
+under its path with its named telescopes expanded, and a module's named telescopes are expanded
+before its parameters are read ({name}`expandTelescopes`). -/
 def elabStep (rec : ElabK) (pre : Ident) (st : ElabState) (e : SExp) : Elab ElabState :=
   match e.label, e.children with
   | some name, _ :: _ => instanceOf rec st name e.children
@@ -767,23 +889,29 @@ def elabStep (rec : ElabK) (pre : Ident) (st : ElabState) (e : SExp) : Elab Elab
       | .plain exports =>
         if args.isEmpty then declareAll st (importAs as? exports)
         else throw s!"the module {String.ofList p} takes no parameters"
-      | .template params exports forms scope => do
-        if params.length != args.length then
+      | .iface _ => throw s!"{String.ofList p} is an interface"
+      | .template params shape exports forms scope => do
+        if shape.length != args.length then
           throw s!"the import of {String.ofList p} supplies {args.length} of its \
-            {params.length} parameters"
+            {shape.length} parameters"
+        let args ← telescopeArgs shape args
         let inst := pre ++ '/' :: (as?.getD p)
         let st2 ← instantiate rec st params exports forms scope inst args
         let ex ← exportsOf st2
+        let found := slist (atom inst :: atom p :: certificates st.vis params args)
         declareAll { st2 with
           vis := st.vis
           exports := st.exports
           members := st.members ++ [.sub inst]
-          mods := st2.mods ++ [⟨inst, st2.members, ex⟩] } (importAs as? ex)
+          mods := st2.mods ++ [⟨inst, st2.members, ex⟩]
+          instances := if st.generic then st2.instances else st2.instances ++ [found] }
+          (importAs as? ex)
     else if isKw kw "module" then
       match rest with
       | m :: forms => do
         let s ← need m.label "a module is not named"
         let path := qualify pre s
+        let (forms, shape) ← expandTelescopes st.reg forms
         let (params, others) := splitHead "parameter" forms
         if params.isEmpty then do
           let st1 ← forms.foldlM (rec path) { st with exports := [], members := [] }
@@ -799,9 +927,18 @@ def elabStep (rec : ElabK) (pre : Ident) (st : ElabState) (e : SExp) : Elab Elab
           let exports := exs.flatMap fun x ↦ (x.children.drop 1).filterMap (·.label)
           let (g, users) ← genericOf rec st params exports body st.vis path
           pure { st with out := st.out ++ [g]
-                         reg := st.reg ++ [(path, .template params exports body st.vis)]
+                         reg := st.reg ++ [(path, .template params shape exports body st.vis)]
                          users }
       | [] => throw "a module is not named"
+    else if isKw kw "interface" then
+      match rest with
+      | i :: entries => do
+        let s ← need i.label "an interface is not named"
+        unless entries.all fun x ↦ headedBy "parameter" x || headedBy "import" x do
+          throw "an interface entry is neither a parameter nor an import"
+        let (entries, _) ← expandTelescopes st.reg entries
+        pure { st with reg := st.reg ++ [(qualify pre s, .iface entries)] }
+      | [] => throw "an interface is not named"
     else elabDecl rec pre st e
   | _, [] => throw otherForm
 
@@ -822,7 +959,7 @@ def isPolyDecl (es : List SExp) : Bool :=
 S-expressions, a bound on the depth of nesting and of instantiation. -/
 def moduleCount (es : List SExp) : ℕ :=
   (es.map (RoseTree.para fun a (rs : List (SExp × ℕ)) ↦
-    (rs.map Prod.snd).sum + (if a.any (String.ofList · == "module") then 1 else 0) +
+    (rs.map Prod.snd).sum + (if a.any (decide <| · = "module".toList) then 1 else 0) +
       if isPolyDecl (rs.map Prod.fst) then 1 else 0)).sum
 
 /-- The state of the elaboration after a program's forms, elaborated in the root block. -/
@@ -846,6 +983,14 @@ name of the form that first uses it; none where the modules do not elaborate. -/
 def instanceUsers (es : List SExp) : List (Ident × Ident) :=
   match elabForms es with
   | .ok st => st.users
+  | .error _ => []
+
+/-- The instances of modules with parameters a program's elaboration writes outside a form
+{lit}`(%generic …)`, in order, each the list of its name in the flat program, the template's
+path and its certificates ({name}`certificates`); none where the modules do not elaborate. -/
+def instancesOf (es : List SExp) : List SExp :=
+  match elabForms es with
+  | .ok st => st.instances
   | .error _ => []
 
 /-- A program's forms with its modules elaborated, or the message of the first failure. -/

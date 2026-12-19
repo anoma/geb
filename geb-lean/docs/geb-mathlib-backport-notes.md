@@ -40,6 +40,7 @@
   - [33. Equation lemmas keep root `let` bindings in v4.37](#33-equation-lemmas-keep-root-let-bindings-in-v437)
   - [34. `linter.longDeclaration` option absent in v4.29](#34-linterlongdeclaration-option-absent-in-v429)
   - [35. `{name}` role naming a declaration of an excluded module](#35-name-role-naming-a-declaration-of-an-excluded-module)
+  - [36. `Nat.repeat` renamed to `Nat.iterate` in v4.38](#36-natrepeat-renamed-to-natiterate-in-v438)
 - [Updating the patch for a new upstream](#updating-the-patch-for-a-new-upstream)
   - [The no-op condition](#the-no-op-condition)
 - [Module exclusion](#module-exclusion)
@@ -51,7 +52,7 @@
 
 These notes catalogue the categories of change in
 `scripts/geb-mathlib-backport.patch`, which adapts the vendored
-`geb-mathlib` `Geb` source (mathlib `v4.37.0-rc2`) to compile under this
+`geb-mathlib` `Geb` source (mathlib `v4.38.0-rc1`) to compile under this
 repository's `v4.29.0-rc6`. When a refresh fails, check whether the new
 failure matches a category below (extend the corresponding hunk) or is
 genuinely new (decide the adaptation, add a category here).
@@ -1088,6 +1089,22 @@ genuinely new (decide the adaptation, add a category here).
   spans by the `GebMeta.` prefix; a declaration of an excluded module
   carries no such prefix, so the rewrite is a patch hunk.
 
+### 36. `Nat.repeat` renamed to `Nat.iterate` in v4.38
+
+- Lean pull request 16694 renames `Nat.repeat` to `Nat.iterate`. In
+  v4.38, `Nat.iterate f (n + 1) x` reduces to `f (Nat.iterate f n x)`.
+  In v4.29, mathlib's `Mathlib/Logic/Function/Iterate.lean` defines
+  the same name with the successor case `Nat.iterate f n (f x)`.
+- The proofs in `Prototypes/Kernel/Eval.lean` rely on the outermost
+  application of `f` in the successor cases of `level` and `iterVal`.
+  In v4.29, `apply_succ` and `eval_succ` fail at `rfl`, and the
+  induction steps for refinement and `iterVal_rel` fail to typecheck.
+- Use v4.29 core's `Nat.repeat` in that file and in `Const.iter` in
+  `Prototypes/Kernel/Basic.lean`, so that the denotation used by
+  `rel_iter` agrees definitionally with the result of `iterVal_rel`.
+  The uses in `LF/Rewrite.lean` and `RoseTree/Unify.lean` need no
+  particular unfolding rule.
+
 ## Updating the patch for a new upstream
 
 The vendored tree is a pure function of three committed inputs: the
@@ -1319,7 +1336,10 @@ The rules then exclude the following.
   `RoseTree.Bits`, `Bootstrap`, and `FreeTopos.Translation` import
   `Oitavem.Word`; `RoseTree.Spine` imports `RoseTree.Bits` and
   `BitTree.EliasBinary.Bound`, `RoseTree.Packed` imports
-  `RoseTree.Spine`, `Kernel.Image` imports `RoseTree.Packed`,
+  `RoseTree.Spine`, and `RoseTree.PackedBits`, `RoseTree.PackedDecode`,
+  and `RoseTree.PackedWords` each import the preceding module starting
+  with `RoseTree.Packed`. `Kernel.Image` imports `RoseTree.Packed`,
+  `Kernel.ImageRetract` imports both `Kernel.Image` and `RoseTree.PackedWords`,
   `Kernel.Command`, `Kernel.LoadCommand`, and `Kernel.Requests` import
   `Kernel.Image`, and `Kernel.ManifestCommand` imports `Kernel.Command`;
   `FreeTopos.Tactics.Hypotheses` and `FreeTopos.Tactics.Induction`

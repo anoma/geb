@@ -5149,6 +5149,27 @@ index c36a852..8d9f7c1 100644
  
  The finite-net, confluence and graph-runtime milestones are complete.
  The finite-net foundation has explicit cells and ordered ports, boundary-preserving
+diff --git a/vendor/geb-mathlib/Geb/Prototypes/Kernel/Basic.lean b/vendor/geb-mathlib/Geb/Prototypes/Kernel/Basic.lean
+index e9616a5..64b7b54 100644
+--- a/vendor/geb-mathlib/Geb/Prototypes/Kernel/Basic.lean
++++ b/vendor/geb-mathlib/Geb/Prototypes/Kernel/Basic.lean
+@@ -3,6 +3,7 @@ Copyright (c) 2026 Terence Rokop. All rights reserved.
+ Released under Apache 2.0 license as described in the file LICENSE.
+ Authors: Terence Rokop
+ -/
++-- Modified from geb-mathlib by scripts/geb-mathlib-backport.patch.
+ module
+ 
+ public import Geb.Mathlib.Data.FinEnum
+@@ -377,7 +378,7 @@ theorem para_node {α : Type} (f : Tree → List α → α) (a : ℕ) (cs : List
+   rfl
+ 
+ /-- Iteration: the step applied as many times as the label of the tree. -/
+-def iter {α : Type} (s : α → α) (z : α) (n : Tree) : α := Nat.iterate s n.label z
++def iter {α : Type} (s : α → α) (z : α) (n : Tree) : α := Nat.repeat s n.label z
+ 
+ /-- The right fold of lists. -/
+ def foldr {α β : Type} (g : α → β → β) (z : β) (xs : List α) : β := xs.foldr g z
 diff --git a/vendor/geb-mathlib/Geb/Prototypes/Kernel/Document.lean b/vendor/geb-mathlib/Geb/Prototypes/Kernel/Document.lean
 index d4329a3..c6c9a6c 100644
 --- a/vendor/geb-mathlib/Geb/Prototypes/Kernel/Document.lean
@@ -5180,7 +5201,7 @@ index d4329a3..c6c9a6c 100644
  {name}`Geb.Kernel.SExp`, an atom's characters or nothing for a list, each decorated with its
  trivia. -/
 diff --git a/vendor/geb-mathlib/Geb/Prototypes/Kernel/Eval.lean b/vendor/geb-mathlib/Geb/Prototypes/Kernel/Eval.lean
-index b84c984..f8544a2 100644
+index 32eb150..f8544a2 100644
 --- a/vendor/geb-mathlib/Geb/Prototypes/Kernel/Eval.lean
 +++ b/vendor/geb-mathlib/Geb/Prototypes/Kernel/Eval.lean
 @@ -3,6 +3,7 @@ Copyright (c) 2026 Terence Rokop. All rights reserved.
@@ -5191,6 +5212,44 @@ index b84c984..f8544a2 100644
  module
  
  public import Geb.Prototypes.Kernel.Loading
+@@ -175,7 +176,7 @@ def paraVal (ap : Tree → Tree → Option Tree) (A f : Tree) : Tree → Option
+ 
+ /-- A step value applied a number of times to a value. -/
+ def iterVal (ap : Tree → Tree → Option Tree) (s z : Tree) (n : ℕ) : Option Tree :=
+-  Nat.iterate (fun acc ↦ acc.bind (ap s)) n (some z)
++  Nat.repeat (fun acc ↦ acc.bind (ap s)) n (some z)
+ 
+ /-- The right fold of a list of values by a step value. -/
+ def foldrVal (ap : Tree → Tree → Option Tree) (g z : Tree) (vs : List Tree) : Option Tree :=
+@@ -278,7 +279,7 @@ def next (G : List Tree) (p : Fns) : Fns :=
+ 
+ /-- The functions at a level of fuel, given the program's definitions; the level zero fails. -/
+ def level (G : List Tree) (n : ℕ) : Fns :=
+-  Nat.iterate (next G) n (fun _ _ ↦ none, fun _ _ ↦ none)
++  Nat.repeat (next G) n (fun _ _ ↦ none, fun _ _ ↦ none)
+ 
+ /-- The value of a term in an environment at a level of fuel. -/
+ def eval (G : List Tree) (n : ℕ) (env : List Tree) (t : Tree) : Option Tree :=
+@@ -556,8 +557,8 @@ theorem next_mono (G : List Tree) {p p' : Fns} (h : RefinesFns p p') :
+ /-- Each level refines the next. -/
+ theorem level_succ (G : List Tree) : ∀ n, RefinesFns (level G n) (level G (n + 1)) :=
+   Nat.rec (motive := fun n ↦ RefinesFns (level G n) (level G (n + 1)))
+-    ⟨fun _ _ _ h ↦ by simp [level, Nat.iterate] at h,
+-      fun _ _ _ h ↦ by simp [level, Nat.iterate] at h⟩
++    ⟨fun _ _ _ h ↦ by simp [level, Nat.repeat] at h,
++      fun _ _ _ h ↦ by simp [level, Nat.repeat] at h⟩
+     fun _ ih ↦ next_mono G ih
+ 
+ /-- Refinement of levels is transitive. -/
+@@ -798,7 +799,7 @@ theorem apply_two {G : List Tree} {h : Tree} (hl : h.label ≠ Label.app)
+ /-- Iteration computes at a step related to a step and a start related to a start. -/
+ theorem iterVal_rel (G : List Tree) (A s z : Tree) (ds : Ty.den (tArrow A A)) (dz : Ty.den A)
+     (hs : Rel G (tArrow A A) s ds) (hz : Rel G A z dz) :
+-    ∀ k, ∃ n w, iterVal (apply G n) s z k = some w ∧ Rel G A w (Nat.iterate ds k dz) :=
++    ∀ k, ∃ n w, iterVal (apply G n) s z k = some w ∧ Rel G A w (Nat.repeat ds k dz) :=
+   Nat.rec ⟨0, z, rfl, hz⟩ fun k ⟨n₁, w₁, hw₁, hr₁⟩ ↦ by
+     obtain ⟨n₂, w₂, hw₂, hr₂⟩ := hs w₁ _ hr₁
+     refine ⟨max n₁ n₂, w₂, ?_, hr₂⟩
 @@ -1029,7 +1030,6 @@ theorem eval_node (G : List Tree) (n : ℕ) (env : List Tree) (l : ℕ) (cs : Li
    rw [eval_succ, ev_node]
    rfl

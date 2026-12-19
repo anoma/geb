@@ -1,8 +1,8 @@
 # Vendored geb-mathlib provenance
 
 - Source: https://github.com/rokopt/geb-mathlib.git
-- Source commit: 8e702f34c2c325499a6863e217af9f1e72e1888e
-- Back-port patch: scripts/geb-mathlib-backport.patch (sha256 b6e4e8f83971cc01b05cbe7cdb0e418f80165a7c9292259fcebca327fcc99ddc)
+- Source commit: d1f05c5e9802c783eaf28b4f2aa1a306d9a34acb
+- Back-port patch: scripts/geb-mathlib-backport.patch (sha256 7d01b1b327bfb7a9cb48cc93a5545b192fa79872db909816a6a334186d9951ac)
 - Excluded modules, each dropped along with its submodules and every import of it (see scripts/refresh-geb-mathlib.sh):
   - Geb.Cslib
   - Geb.Prototypes.BitStream.Oitavem
@@ -234,6 +234,7 @@
   - Geb.Prototypes.InteractionNet.TermGraphSum
   - Geb.Prototypes.Kernel.Command
   - Geb.Prototypes.Kernel.Image
+  - Geb.Prototypes.Kernel.ImageRetract
   - Geb.Prototypes.Kernel.LoadCommand
   - Geb.Prototypes.Kernel.ManifestCommand
   - Geb.Prototypes.Kernel.MarkupVerso
@@ -242,6 +243,9 @@
   - Geb.Prototypes.PHOAS
   - Geb.Prototypes.RoseTree.Bits
   - Geb.Prototypes.RoseTree.Packed
+  - Geb.Prototypes.RoseTree.PackedBits
+  - Geb.Prototypes.RoseTree.PackedDecode
+  - Geb.Prototypes.RoseTree.PackedWords
   - Geb.Prototypes.RoseTree.Spine
   - Geb.Prototypes.Typechecker.Oitavem
 - `GebMeta` is not vendored: every import of it is dropped, each `{citeKey}` docstring role it supplies is rewritten to its escaped bracketed key, and each `{name}` role naming one of its declarations is rewritten to `{lit}`; see scripts/refresh-geb-mathlib.sh.

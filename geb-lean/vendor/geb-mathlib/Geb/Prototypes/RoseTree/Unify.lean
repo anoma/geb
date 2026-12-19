@@ -161,7 +161,7 @@ inductive Unified (α : Type) where
 before, which the result extends. -/
 def unifyFrom [DecidableEq α] (fuel : ℕ) (θ : MSubst α) (eqs : List (Meta α × Meta α)) :
     Unified α :=
-  match Nat.repeat unifyStep fuel (.running θ eqs) with
+  match Nat.iterate unifyStep fuel (.running θ eqs) with
   | .solved θ => .solved θ
   | .clash s t => .clash s t
   | .running _ _ => .exhausted

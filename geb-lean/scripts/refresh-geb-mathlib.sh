@@ -264,6 +264,7 @@ EXCLUDED_MODULES=(
   Geb.Prototypes.InteractionNet.TermGraphSum
   Geb.Prototypes.Kernel.Command
   Geb.Prototypes.Kernel.Image
+  Geb.Prototypes.Kernel.ImageRetract
   Geb.Prototypes.Kernel.LoadCommand
   Geb.Prototypes.Kernel.ManifestCommand
   Geb.Prototypes.Kernel.MarkupVerso
@@ -272,6 +273,9 @@ EXCLUDED_MODULES=(
   Geb.Prototypes.PHOAS
   Geb.Prototypes.RoseTree.Bits
   Geb.Prototypes.RoseTree.Packed
+  Geb.Prototypes.RoseTree.PackedBits
+  Geb.Prototypes.RoseTree.PackedDecode
+  Geb.Prototypes.RoseTree.PackedWords
   Geb.Prototypes.RoseTree.Spine
   Geb.Prototypes.Typechecker.Oitavem
 )
