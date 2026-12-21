@@ -52,7 +52,7 @@
 
 These notes catalogue the categories of change in
 `scripts/geb-mathlib-backport.patch`, which adapts the vendored
-`geb-mathlib` `Geb` source (mathlib `v4.38.0-rc1`) to compile under this
+`geb-mathlib` `Geb` source (mathlib `v4.38.0-rc2`) to compile under this
 repository's `v4.29.0-rc6`. When a refresh fails, check whether the new
 failure matches a category below (extend the corresponding hunk) or is
 genuinely new (decide the adaptation, add a category here).
@@ -1338,7 +1338,8 @@ The rules then exclude the following.
   `BitTree.EliasBinary.Bound`, `RoseTree.Packed` imports
   `RoseTree.Spine`, and `RoseTree.PackedBits`, `RoseTree.PackedDecode`,
   and `RoseTree.PackedWords` each import the preceding module starting
-  with `RoseTree.Packed`. `Kernel.Image` imports `RoseTree.Packed`,
+  with `RoseTree.Packed`. `RoseTree.PackedShared` imports `RoseTree.Packed`.
+  `Kernel.Image` imports both `RoseTree.Packed` and `RoseTree.PackedShared`,
   `Kernel.ImageRetract` imports both `Kernel.Image` and `RoseTree.PackedWords`,
   `Kernel.Command`, `Kernel.LoadCommand`, and `Kernel.Requests` import
   `Kernel.Image`, and `Kernel.ManifestCommand` imports `Kernel.Command`;
