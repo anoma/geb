@@ -1,7 +1,7 @@
 # Vendored geb-mathlib provenance
 
 - Source: https://github.com/rokopt/geb-mathlib.git
-- Source commit: d1f05c5e9802c783eaf28b4f2aa1a306d9a34acb
+- Source commit: 2496b1057b7fda88c6f1cc713eebb99485fbae45
 - Back-port patch: scripts/geb-mathlib-backport.patch (sha256 7d01b1b327bfb7a9cb48cc93a5545b192fa79872db909816a6a334186d9951ac)
 - Excluded modules, each dropped along with its submodules and every import of it (see scripts/refresh-geb-mathlib.sh):
   - Geb.Cslib
@@ -245,6 +245,7 @@
   - Geb.Prototypes.RoseTree.Packed
   - Geb.Prototypes.RoseTree.PackedBits
   - Geb.Prototypes.RoseTree.PackedDecode
+  - Geb.Prototypes.RoseTree.PackedShared
   - Geb.Prototypes.RoseTree.PackedWords
   - Geb.Prototypes.RoseTree.Spine
   - Geb.Prototypes.Typechecker.Oitavem
