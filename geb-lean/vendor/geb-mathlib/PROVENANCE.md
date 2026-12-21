@@ -1,7 +1,7 @@
 # Vendored geb-mathlib provenance
 
 - Source: https://github.com/rokopt/geb-mathlib.git
-- Source commit: 2496b1057b7fda88c6f1cc713eebb99485fbae45
+- Source commit: a329c7e0f21e3c5e86870019e36a2706fc9ca4fe
 - Back-port patch: scripts/geb-mathlib-backport.patch (sha256 7d01b1b327bfb7a9cb48cc93a5545b192fa79872db909816a6a334186d9951ac)
 - Excluded modules, each dropped along with its submodules and every import of it (see scripts/refresh-geb-mathlib.sh):
   - Geb.Cslib
