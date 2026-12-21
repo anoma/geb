@@ -133,10 +133,10 @@ a graph schedule to its canonical result. Every graph schedule from that input t
 and every reached normal graph reads back the checked denotation. The partner-array runtime
 returns that denotation at some finite bound, and every successful bound returns the same tree.
 
-The Bootstrap chapter records the remaining work and recommends closed-function nets as the
-next proof milestone. Machine comparison, a production runtime and later function-sharing
-stages have separate acceptance conditions; the array implementation is an executable
-prototype without a production-runtime complexity claim.
+The manual's chapter After the bootstrap records the remaining work and recommends
+closed-function nets as the next proof milestone. Machine comparison, a production runtime and
+later function-sharing stages have separate acceptance conditions; the array implementation is an
+executable prototype without a production-runtime complexity claim.
 
 ## Tags
 
