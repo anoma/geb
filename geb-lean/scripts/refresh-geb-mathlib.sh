@@ -276,6 +276,7 @@ EXCLUDED_MODULES=(
   Geb.Prototypes.RoseTree.PackedBits
   Geb.Prototypes.RoseTree.PackedDecode
   Geb.Prototypes.RoseTree.PackedShared
+  Geb.Prototypes.RoseTree.PackedSharedEq
   Geb.Prototypes.RoseTree.PackedWords
   Geb.Prototypes.RoseTree.Spine
   Geb.Prototypes.Typechecker.Oitavem
