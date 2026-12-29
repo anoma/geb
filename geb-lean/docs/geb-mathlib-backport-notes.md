@@ -1339,6 +1339,8 @@ The rules then exclude the following.
   `RoseTree.Spine`, and `RoseTree.PackedBits`, `RoseTree.PackedDecode`,
   and `RoseTree.PackedWords` each import the preceding module starting
   with `RoseTree.Packed`. `RoseTree.PackedShared` imports `RoseTree.Packed`.
+  `RoseTree.PackedSharedEq` imports `Kernel.Image`,
+  `RoseTree.PackedShared`, and `RoseTree.PackedWords`.
   `Kernel.Image` imports both `RoseTree.Packed` and `RoseTree.PackedShared`,
   `Kernel.ImageRetract` imports both `Kernel.Image` and `RoseTree.PackedWords`,
   `Kernel.Command`, `Kernel.LoadCommand`, and `Kernel.Requests` import
